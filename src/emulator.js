@@ -1,0 +1,308 @@
+import './emulator.css'
+import { fetchReleases } from './releases.js'
+
+/* ------------------------------------------------------------------ *
+ * Mini app emulator
+ *
+ * A phone-sized interface preview inside the page. It keeps its own
+ * state, opens no tunnel, and is fully operable with a keyboard.
+ * ------------------------------------------------------------------ */
+
+const app = document.querySelector('[data-app]')
+
+if (app) {
+  const SERVERS = {
+    auto: {
+      name: 'Automatic',
+      assigned: 'Sydney',
+      host: 'Sydney · Oracle Cloud',
+      ms: 9,
+      ip: '203.0.113.68',
+    },
+    syd: {
+      name: 'Sydney',
+      assigned: 'Sydney',
+      host: 'Oracle Cloud · Sydney',
+      ms: 9,
+      ip: '203.0.113.68',
+    },
+    mel: {
+      name: 'Melbourne',
+      assigned: 'Melbourne',
+      host: 'Oracle Cloud · Melbourne',
+      ms: 14,
+      ip: '203.0.113.69',
+    },
+  }
+
+  const MODES = {
+    automatic: 'Automatic',
+    fastest: 'Fastest',
+    stealth: 'Stealth',
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  let exitKey = 'syd'
+  let mode = 'automatic'
+  let connected = false
+  let connecting = false
+  let startedAt = 0
+  let ticker = 0
+  let pending = 0
+  let spoofing = true
+  let shielding = true
+  let large = false
+  let contrast = false
+  let calm = reducedMotion.matches
+
+  const live = app.querySelector('[data-app-live]')
+  const dot = app.querySelector('[data-app-dot]')
+  const power = app.querySelector('[data-app-power]')
+  const powerLabel = app.querySelector('[data-app-power-label]')
+  const exitName = app.querySelector('[data-app-exit]')
+  const exitMeta = app.querySelector('[data-app-meta]')
+  const modeText = app.querySelector('[data-app-mode]')
+  const modeSelect = app.querySelector('[data-app-mode-select]')
+  const timer = app.querySelector('[data-app-timer]')
+  const ip = app.querySelector('[data-app-ip]')
+  const spoofToggle = app.querySelector('[data-app-spoof]')
+  const shieldToggle = app.querySelector('[data-app-shield]')
+  const shieldLabel = app.querySelector('[data-app-shield-label]')
+  const checks = [...app.querySelectorAll('[data-app-check]')]
+  const exitButtons = [...app.querySelectorAll('[data-app-exit-option]')]
+  const largeToggle = app.querySelector('[data-app-large]')
+  const contrastToggle = app.querySelector('[data-app-contrast]')
+  const calmToggle = app.querySelector('[data-app-calm]')
+  const tabs = [...app.querySelectorAll('[data-app-tab]')]
+  const panels = [...app.querySelectorAll('[data-app-panel]')]
+
+  const clock = (ms) => {
+    const total = Math.max(0, Math.floor(ms / 1000))
+    const minutes = String(Math.floor(total / 60)).padStart(2, '0')
+    const seconds = String(total % 60).padStart(2, '0')
+    return `${minutes}:${seconds}`
+  }
+
+  function paint() {
+    const server = SERVERS[exitKey]
+    const name = server.assigned
+
+    const status = connecting
+      ? 'Connecting…'
+      : connected
+        ? `Connected · ${name}`
+        : 'Not connected'
+
+    if (live && live.textContent !== status) live.textContent = status
+    if (dot) dot.className = `app__dot${connected ? ' is-on' : ''}`
+    app.classList.toggle('is-on', connected)
+    app.classList.toggle('is-busy', connecting)
+
+    if (power) {
+      power.setAttribute('aria-pressed', String(connected))
+      power.setAttribute('aria-busy', String(connecting))
+      power.setAttribute(
+        'aria-label',
+        connected ? 'Disconnect' : connecting ? 'Connecting' : `Connect${exitKey === 'auto' ? '' : ' to ' + server.name}`,
+      )
+    }
+    if (powerLabel) {
+      powerLabel.textContent = connected ? 'Disconnect' : connecting ? 'Connecting…' : 'Connect'
+    }
+
+    if (exitName) exitName.textContent = server.name
+    if (exitMeta) {
+      exitMeta.textContent =
+        exitKey === 'auto'
+          ? `Nearest: ${server.host} · ${server.ms} ms`
+          : `${server.host} · ${server.ms} ms`
+    }
+
+    if (modeText) modeText.textContent = MODES[mode]
+    if (modeSelect) modeSelect.value = mode
+
+    if (timer) timer.textContent = connected ? clock(Date.now() - startedAt) : '—'
+
+    if (ip) ip.textContent = spoofing ? server.ip : '203.0.113.7'
+    if (spoofToggle) spoofToggle.setAttribute('aria-pressed', String(spoofing))
+
+    if (shieldToggle) shieldToggle.setAttribute('aria-pressed', String(shielding))
+    if (shieldLabel) shieldLabel.textContent = shielding ? 'Filtering DNS' : 'Off'
+    for (const check of checks) check.textContent = shielding ? 'Blocked' : 'Allowed'
+
+    for (const button of exitButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.appExitOption === exitKey))
+    }
+
+    app.classList.toggle('is-large', large)
+    app.classList.toggle('is-contrast', contrast)
+    app.classList.toggle('is-calm', calm)
+    if (largeToggle) largeToggle.setAttribute('aria-pressed', String(large))
+    if (contrastToggle) contrastToggle.setAttribute('aria-pressed', String(contrast))
+    if (calmToggle) calmToggle.setAttribute('aria-pressed', String(calm))
+  }
+
+  function startTicker() {
+    window.clearInterval(ticker)
+    ticker = window.setInterval(() => {
+      if (connected && timer) timer.textContent = clock(Date.now() - startedAt)
+    }, 1000)
+  }
+
+  function beginConnect() {
+    window.clearTimeout(pending)
+    window.clearInterval(ticker)
+    connecting = true
+    connected = false
+    paint()
+    pending = window.setTimeout(() => {
+      connecting = false
+      connected = true
+      startedAt = Date.now()
+      paint()
+      startTicker()
+    }, 900)
+  }
+
+  function disconnect() {
+    window.clearTimeout(pending)
+    window.clearInterval(ticker)
+    connecting = false
+    connected = false
+    paint()
+  }
+
+  power?.addEventListener('click', () => {
+    if (connecting) return
+    if (connected) disconnect()
+    else beginConnect()
+  })
+
+  for (const button of exitButtons) {
+    button.addEventListener('click', () => {
+      const next = button.dataset.appExitOption
+      if (!SERVERS[next] || next === exitKey) return
+      exitKey = next
+      // Changing the exit while connected re-establishes the session, rather
+      // than pretending the old session simply changed city.
+      if (connected) beginConnect()
+      else paint()
+    })
+  }
+
+  modeSelect?.addEventListener('change', () => {
+    if (!MODES[modeSelect.value]) return
+    mode = modeSelect.value
+    paint()
+  })
+
+  spoofToggle?.addEventListener('click', () => {
+    spoofing = !spoofing
+    paint()
+  })
+
+  shieldToggle?.addEventListener('click', () => {
+    shielding = !shielding
+    paint()
+  })
+
+  largeToggle?.addEventListener('click', () => {
+    large = !large
+    paint()
+  })
+
+  contrastToggle?.addEventListener('click', () => {
+    contrast = !contrast
+    paint()
+  })
+
+  calmToggle?.addEventListener('click', () => {
+    calm = !calm
+    paint()
+  })
+
+  /* Tabs: automatic activation, arrows move between them, Home/End jump. */
+  function showTab(key, moveFocus = false) {
+    for (const tab of tabs) {
+      const selected = tab.dataset.appTab === key
+      tab.setAttribute('aria-selected', String(selected))
+      tab.tabIndex = selected ? 0 : -1
+      if (selected && moveFocus) tab.focus()
+    }
+    for (const panel of panels) {
+      panel.hidden = panel.dataset.appPanel !== key
+    }
+  }
+
+  for (const [index, tab] of tabs.entries()) {
+    tab.addEventListener('click', () => showTab(tab.dataset.appTab))
+    tab.addEventListener('keydown', (event) => {
+      let next = null
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length
+      else if (event.key === 'Home') next = 0
+      else if (event.key === 'End') next = tabs.length - 1
+      if (next === null) return
+      event.preventDefault()
+      showTab(tabs[next].dataset.appTab, true)
+    })
+  }
+
+  /* Keep keyboard focus visible: both the page and the panel can scroll. */
+  app.addEventListener('focusin', (event) => {
+    const target = event.target
+    if (!(target instanceof HTMLElement)) return
+    if (!target.closest('[data-app-panel]') || !target.matches(':focus-visible')) return
+    // Instant, not the page's smooth default: a focused control must never be
+    // left under the sticky header while a scroll animation runs.
+    target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })
+  })
+
+  paint()
+
+  /* ------------------------------------------------------------------ *
+   * Release status: read GitHub when the section approaches the viewport.
+   * Nothing is claimed about the beta until a published release exists.
+   * ------------------------------------------------------------------ */
+
+  const section = document.querySelector('#preview')
+  const releaseState = document.querySelector('[data-app-release-state]')
+  const releaseLink = document.querySelector('[data-app-release]')
+  async function readRelease() {
+    if (!releaseState || !releaseLink) return
+    try {
+      const releases = (await fetchReleases()).filter((release) => !release.draft)
+      if (!releases.length) {
+        releaseState.textContent = 'No public build has been published yet.'
+        return
+      }
+
+      const release =
+        releases.find((item) => /beta/i.test(`${item.name ?? ''} ${item.tag_name ?? ''}`)) ??
+        releases[0]
+      const name = release.name || release.tag_name
+      const assets = release.assets?.length ?? 0
+
+      releaseState.textContent = `${name} is live on GitHub${assets ? ` · ${assets} file${assets === 1 ? '' : 's'}` : ''}.`
+      releaseLink.textContent = 'View the release ↗'
+      if (release.html_url) releaseLink.href = release.html_url
+    } catch {
+      releaseState.textContent = 'Public builds are listed on GitHub.'
+    }
+  }
+
+  if (section && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        observer.disconnect()
+        readRelease()
+      },
+      { rootMargin: '240px 0px' },
+    )
+    observer.observe(section)
+  } else {
+    readRelease()
+  }
+}
