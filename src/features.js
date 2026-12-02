@@ -203,6 +203,7 @@ function renderMenu(menu, release) {
     menu.append(el('p', 'dl__label', section.label))
     for (const asset of section.assets) {
       const item = link('dl__item', asset.browser_download_url)
+      item.title = asset.name
       item.append(el('span', 'dl__name', asset.name))
       const size = humanSize(asset.size)
       if (size) item.append(el('span', 'dl__size', size))
