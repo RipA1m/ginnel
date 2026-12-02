@@ -1,211 +1,206 @@
 import './style.css'
 
 /* ------------------------------------------------------------------ *
- * Regional names
+ * Data
  * ------------------------------------------------------------------ */
 
-const PLACES = [
-  {
-    term: 'ginnel',
-    where: 'West Yorkshire · Lancashire · Greater Manchester',
-    gloss:
-      'The passage between terraced houses: flagged, walled, and damp in the way only northern damp manages.',
-    eg: '“Cut through the ginnel — you’ll be back before the kettle boils.”',
-  },
-  {
-    term: 'gennel',
-    where: 'Sheffield · South Yorkshire',
-    gloss: 'The same word, spelled the way it comes out of the mouth.',
-    eg: '“There’s a gennel between the chippy and the off-licence.”',
-  },
-  {
-    term: 'snicket',
-    where: 'Bradford · West Yorkshire',
-    gloss:
-      'A passage squeezed between walls or hedges, often wide enough for exactly one person.',
-    eg: '“Mind the snicket, it’s mucky after rain.”',
-  },
-  {
-    term: 'jitty',
-    where: 'Derbyshire · Leicestershire · Nottinghamshire',
-    gloss: 'A footpath with a high wall or fence on both sides and no view out of either end.',
-    eg: '“They scarpered down the jitty.”',
-  },
-  {
-    term: 'entry',
-    where: 'Merseyside · Cheshire · West Midlands',
-    gloss:
-      'The covered way between houses or under the first floor. A back entry runs along the rear of the terrace.',
-    eg: '“It’s down the entry, by the pub.”',
-  },
-  {
-    term: 'cut',
-    where: 'Northumberland · Durham · Tyneside',
-    gloss: 'A way through between two streets — the plainest of the plain words.',
-    eg: '“Go down the cut, it’s quicker than the road.”',
-  },
-  {
-    term: 'tenfoot',
-    where: 'Hull · East Riding of Yorkshire',
-    gloss:
-      'Named for its width. Ten feet was enough to squeeze a car down, which was rather the point.',
-    eg: '“Park it on the tenfoot, nobody’ll mind.”',
-  },
-  {
-    term: 'twitten',
-    where: 'Sussex · especially Brighton',
-    gloss: 'An old Sussex word for a narrow walkway between buildings or garden walls.',
-    eg: '“Follow the twitten down to the seafront.”',
-  },
-  {
-    term: 'vennel',
-    where: 'Scotland · historically the North East',
-    gloss: 'A narrow lane or passage — from the same root as avenue.',
-    eg: '“The vennel runs along the back of the close.”',
-  },
-  {
-    term: 'chare',
-    where: 'Newcastle upon Tyne',
-    gloss: 'A medieval lane or alley, once packed with merchants’ stalls and now mostly quiet.',
-    eg: '“Armourer’s Chare — the old name for it.”',
-  },
-  {
-    term: 'ope',
-    where: 'Cornwall · Plymouth',
-    gloss: 'A gap between buildings, usually leading off a harbour street to the back lanes.',
-    eg: '“There’s an ope through to the back.”',
-  },
-  {
-    term: 'shut',
-    where: 'Shropshire · especially Shrewsbury',
-    gloss: 'A short cut between two streets. The town is threaded with them.',
-    eg: '“Take the shut past the church.”',
-  },
+const SERVERS = [
+  { id: 'auto', name: 'Automatic', region: 'Nearest healthy node', code: 'AUTO', ms: null },
+  { id: 'lon', name: 'London', region: 'United Kingdom', code: 'LON', ms: 12 },
+  { id: 'ams', name: 'Amsterdam', region: 'Netherlands', code: 'AMS', ms: 18 },
+  { id: 'fra', name: 'Frankfurt', region: 'Germany', code: 'FRA', ms: 21 },
+  { id: 'zrh', name: 'Zurich', region: 'Switzerland', code: 'ZRH', ms: 24 },
+  { id: 'sto', name: 'Stockholm', region: 'Sweden', code: 'STO', ms: 29 },
+  { id: 'lis', name: 'Lisbon', region: 'Portugal', code: 'LIS', ms: 31 },
+  { id: 'nyc', name: 'New York', region: 'United States', code: 'NYC', ms: 76 },
+  { id: 'sin', name: 'Singapore', region: 'Singapore', code: 'SIN', ms: 148 },
 ]
 
-const chipBox = document.querySelector('[data-lex-chips]')
-const readout = document.querySelector('[data-lex-readout]')
-
-if (chipBox && readout) {
-  const termEl = readout.querySelector('.lex__term')
-  const whereEl = readout.querySelector('.lex__where')
-  const glossEl = readout.querySelector('.lex__gloss')
-  const egEl = readout.querySelector('.lex__eg')
-
-  const chips = PLACES.map((place, index) => {
-    const chip = document.createElement('button')
-    chip.type = 'button'
-    chip.className = 'lex__chip'
-    chip.textContent = place.term
-    chip.id = `lex-${place.term}`
-    chip.setAttribute('role', 'tab')
-    chip.setAttribute('aria-selected', String(index === 0))
-    chip.setAttribute('aria-controls', 'lex-readout')
-    chip.tabIndex = index === 0 ? 0 : -1
-    chip.addEventListener('click', () => select(index))
-    chip.addEventListener('keydown', onChipKey)
-    return chip
-  })
-
-  chips.forEach((chip) => chipBox.append(chip))
-
-  function select(index) {
-    const place = PLACES[index]
-    if (!place) return
-
-    chips.forEach((chip, i) => {
-      const active = i === index
-      chip.setAttribute('aria-selected', String(active))
-      chip.tabIndex = active ? 0 : -1
-    })
-
-    termEl.textContent = place.term
-    whereEl.textContent = place.where
-    glossEl.textContent = place.gloss
-    egEl.textContent = place.eg
-  }
-
-  function onChipKey(event) {
-    const current = chips.findIndex((chip) => chip.getAttribute('aria-selected') === 'true')
-    let next = null
-
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % chips.length
-    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current - 1 + chips.length) % chips.length
-    else if (event.key === 'Home') next = 0
-    else if (event.key === 'End') next = chips.length - 1
-
-    if (next === null) return
-    event.preventDefault()
-    select(next)
-    chips[next].focus()
-  }
+const MODES = {
+  automatic: {
+    title: 'Automatic',
+    body: 'The default. Ginnel measures the network on connect and takes the nearest healthy node, then leaves you alone.',
+  },
+  fastest: {
+    title: 'Fastest',
+    body: 'Latency wins every argument. Good for calls and games: the closest node with headroom takes the traffic, and the rest of the list is ignored.',
+  },
+  stealth: {
+    title: 'Stealth',
+    body: 'For networks that dislike tunnels. Traffic is shaped to look ordinary and the handshake is slowed down slightly, at the cost of a little speed.',
+  },
 }
 
 /* ------------------------------------------------------------------ *
- * Anatomy hotspots
+ * Connection panel
  * ------------------------------------------------------------------ */
 
-const FEATURES = {
-  coping: {
-    num: '01',
-    title: 'Coping stones',
-    body: 'The rounded caps laid along the top of the wall. Without them the weather gets into the brick; with them, the wall quietly becomes a bench for cats.',
-  },
-  gable: {
-    num: '02',
-    title: 'Gable end',
-    body: 'The blank side of a terrace, facing down the gap because nobody expected anyone to look at it. A hundred years of chimney smoke, one coat of paint.',
-  },
-  dogleg: {
-    num: '03',
-    title: 'Dog-leg',
-    body: 'The bend that stops you seeing both ends at once. Most ginnels have one, which is exactly why they feel like a secret.',
-  },
-  gate: {
-    num: '04',
-    title: 'Snicket gate',
-    body: 'A waist-high iron gate at the mouth, usually added to keep cars out. Left open by everyone, forever, because the gap is a shortcut and that is the whole point.',
-  },
-  lamp: {
-    num: '05',
-    title: 'Lamp bracket',
-    body: 'If there is one, it has been broken since 1998 and somebody has cable-tied a solar light to it. In winter it is the only thing in the passage worth stopping for.',
-  },
-  gully: {
-    num: '06',
-    title: 'Gully',
-    body: 'The channel of setts running down the middle, doing the job the drains were meant to. On a wet evening it holds a faint stripe of every light at either end.',
-  },
-}
+const conn = document.querySelector('[data-conn]')
 
-const hotReadout = document.querySelector('[data-hot-readout]')
-const hotButtons = Array.from(document.querySelectorAll('[data-hot]'))
+if (conn) {
+  const dot = conn.querySelector('[data-conn-dot]')
+  const stateEl = conn.querySelector('[data-conn-state]')
+  const placeEl = conn.querySelector('[data-conn-place]')
+  const serverEl = conn.querySelector('[data-conn-server]')
+  const modeEl = conn.querySelector('[data-conn-mode]')
+  const timerEl = conn.querySelector('[data-conn-timer]')
+  const button = conn.querySelector('[data-conn-btn]')
+  const routeArt = document.querySelector('[data-route-art]')
+  const routeLabel = document.querySelector('[data-route-label]')
 
-if (hotReadout && hotButtons.length) {
-  const numEl = hotReadout.querySelector('[data-hot-num]')
-  const titleEl = hotReadout.querySelector('[data-hot-title]')
-  const bodyEl = hotReadout.querySelector('[data-hot-body]')
+  const netCity = document.querySelector('[data-net-city]')
+  const netRegion = document.querySelector('[data-net-region]')
+  const netMode = document.querySelector('[data-net-mode]')
+  const netStatus = document.querySelector('[data-net-status]')
+  const netExit = document.querySelector('[data-net-exit]')
 
-  function pickFeature(key) {
-    const feature = FEATURES[key]
-    if (!feature) return
+  let selected = SERVERS.find((server) => server.id === 'ams') ?? SERVERS[0]
+  let mode = 'automatic'
+  let status = 'off'
+  let startedAt = 0
+  let ticker = 0
+  let pending = 0
 
-    numEl.textContent = feature.num
-    titleEl.textContent = feature.title
-    bodyEl.textContent = feature.body
+  const clock = (ms) => {
+    const total = Math.max(0, Math.floor(ms / 1000))
+    const minutes = String(Math.floor(total / 60)).padStart(2, '0')
+    const seconds = String(total % 60).padStart(2, '0')
+    return `${minutes}:${seconds}`
+  }
 
-    hotButtons.forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.hot === key))
+  function paint() {
+    const connected = status === 'on'
+    const busy = status === 'connecting'
+
+    if (dot) dot.className = `conn__dot${connected ? ' is-on' : ''}${busy ? ' is-busy' : ''}`
+    if (stateEl) stateEl.textContent = connected ? 'Connected' : busy ? 'Connecting…' : 'Not connected'
+    if (placeEl) placeEl.textContent = selected.region
+    if (serverEl) serverEl.textContent = selected.name
+    if (modeEl) modeEl.textContent = MODES[mode].title
+    if (timerEl) timerEl.textContent = connected ? clock(Date.now() - startedAt) : '—'
+    if (button) {
+      button.textContent = connected ? 'Disconnect' : busy ? 'Connecting…' : 'Connect'
+      button.setAttribute('aria-pressed', String(connected))
+      button.disabled = busy
+    }
+    if (routeArt) routeArt.classList.toggle('is-live', connected)
+    if (routeLabel) routeLabel.textContent = selected.code
+
+    if (netCity) netCity.textContent = selected.name
+    if (netRegion) netRegion.textContent = selected.ms ? `${selected.region} · ${selected.ms} ms` : selected.region
+    if (netMode) netMode.textContent = MODES[mode].title
+    if (netStatus) netStatus.textContent = connected ? 'Connected' : busy ? 'Connecting…' : 'Ready to connect'
+    if (netExit) netExit.textContent = connected ? selected.name : '—'
+  }
+
+  function startTicker() {
+    window.clearInterval(ticker)
+    ticker = window.setInterval(() => {
+      if (status === 'on') paint()
+    }, 1000)
+  }
+
+  function connect() {
+    window.clearTimeout(pending)
+    status = 'connecting'
+    paint()
+    pending = window.setTimeout(() => {
+      status = 'on'
+      startedAt = Date.now()
+      paint()
+      startTicker()
+    }, 1100)
+  }
+
+  function disconnect() {
+    window.clearTimeout(pending)
+    window.clearInterval(ticker)
+    status = 'off'
+    paint()
+  }
+
+  button?.addEventListener('click', () => {
+    if (status === 'on') disconnect()
+    else if (status === 'off') connect()
+  })
+
+  /* server list */
+  const list = document.querySelector('[data-servers]')
+
+  if (list) {
+    const buttons = SERVERS.map((server) => {
+      const item = document.createElement('button')
+      item.type = 'button'
+      item.className = 'server'
+      item.setAttribute('aria-pressed', String(server.id === selected.id))
+      item.innerHTML = `
+        <span class="server__name">${server.name}</span>
+        <span class="server__region">${server.region}</span>
+        <span class="server__ms">${server.ms ? server.ms + ' ms' : 'auto'}</span>
+      `
+      item.addEventListener('click', () => {
+        selected = server
+        buttons.forEach((other, index) => {
+          other.setAttribute('aria-pressed', String(SERVERS[index].id === server.id))
+        })
+        paint()
+      })
+      list.append(item)
+      return item
     })
   }
 
-  hotButtons.forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.hot === 'coping'))
-    button.addEventListener('click', () => pickFeature(button.dataset.hot))
-    button.addEventListener('focus', () => pickFeature(button.dataset.hot))
-    button.addEventListener('mouseenter', () => pickFeature(button.dataset.hot))
-  })
+  /* route modes */
+  const modeBox = document.querySelector('[data-modes]')
+  const modeTitle = document.querySelector('[data-mode-title]')
+  const modeBody = document.querySelector('[data-mode-body]')
+
+  if (modeBox) {
+    const tabs = Array.from(modeBox.querySelectorAll('[data-mode]'))
+
+    const chooseMode = (key) => {
+      if (!MODES[key]) return
+      mode = key
+      tabs.forEach((tab) => {
+        tab.setAttribute('aria-selected', String(tab.dataset.mode === key))
+      })
+      if (modeTitle) modeTitle.textContent = MODES[key].title
+      if (modeBody) modeBody.textContent = MODES[key].body
+      paint()
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => chooseMode(tab.dataset.mode))
+      tab.addEventListener('keydown', (event) => {
+        const index = tabs.indexOf(tab)
+        let next = null
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length
+        else if (event.key === 'Home') next = 0
+        else if (event.key === 'End') next = tabs.length - 1
+        if (next === null) return
+        event.preventDefault()
+        chooseMode(tabs[next].dataset.mode)
+        tabs[next].focus()
+      })
+    })
+  }
+
+  paint()
 }
+
+/* ------------------------------------------------------------------ *
+ * FAQ
+ * ------------------------------------------------------------------ */
+
+document.querySelectorAll('[data-faq] .faq__q').forEach((question) => {
+  question.addEventListener('click', () => {
+    const answer = question.nextElementSibling
+    const open = question.getAttribute('aria-expanded') === 'true'
+    question.setAttribute('aria-expanded', String(!open))
+    if (answer) answer.hidden = open
+  })
+})
 
 /* ------------------------------------------------------------------ *
  * Hero parallax
@@ -236,38 +231,6 @@ if (hero && alley && !calm.matches && window.matchMedia('(pointer: fine)').match
   hero.addEventListener('pointerleave', () => {
     alley.style.setProperty('--mx', '0')
     alley.style.setProperty('--my', '0')
-  })
-}
-
-/* ------------------------------------------------------------------ *
- * Cursor lamp
- * ------------------------------------------------------------------ */
-
-const dusk = document.querySelector('[data-lantern]')
-
-if (dusk) {
-  let pending = null
-
-  const moveLamp = (event) => {
-    const rect = dusk.getBoundingClientRect()
-    const x = event.clientX - rect.left
-    const y = event.clientY - rect.top
-    dusk.style.setProperty('--lx', `${Math.round(x)}px`)
-    dusk.style.setProperty('--ly', `${Math.round(y)}px`)
-  }
-
-  dusk.addEventListener('pointermove', (event) => {
-    if (pending) return
-    pending = requestAnimationFrame(() => {
-      pending = null
-      moveLamp(event)
-    })
-  })
-
-  dusk.addEventListener('pointerleave', () => {
-    const rect = dusk.getBoundingClientRect()
-    dusk.style.setProperty('--lx', `${Math.round(rect.width * 0.68)}px`)
-    dusk.style.setProperty('--ly', `${Math.round(rect.height * 0.4)}px`)
   })
 }
 
