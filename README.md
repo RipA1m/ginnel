@@ -55,8 +55,9 @@ bun run preview   # serves the built output
 
 `vite.config.js` sets `base: './'`, so the same build works at a domain root
 (Freebuff) and under the `/ginnel/` path GitHub Pages uses. The Bun version is
-pinned in the workflow and Vite is pinned exactly in `package.json`, so the
-auto-deploy cannot drift on its own.
+pinned in the workflow, Vite is pinned exactly in `package.json`, and
+`bun.lock` is committed, so CI installs the same dependency tree every time
+(`bun install --frozen-lockfile`).
 
 ## Where things live
 
