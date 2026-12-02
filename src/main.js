@@ -1,5 +1,9 @@
 import './style.css'
 
+// Tells the inline guard in index.html that the module actually ran, so the
+// scroll-reveal content is never left hidden by a failed script.
+window.__ginnelReady = true
+
 /* ------------------------------------------------------------------ *
  * Data
  * ------------------------------------------------------------------ */
@@ -80,7 +84,6 @@ if (conn) {
     if (timerEl) timerEl.textContent = connected ? clock(Date.now() - startedAt) : '—'
     if (button) {
       button.textContent = connected ? 'Disconnect' : busy ? 'Connecting…' : 'Connect'
-      button.setAttribute('aria-pressed', String(connected))
       button.disabled = busy
     }
     if (routeArt) routeArt.classList.toggle('is-live', connected)
@@ -162,7 +165,7 @@ if (conn) {
       if (!MODES[key]) return
       mode = key
       tabs.forEach((tab) => {
-        tab.setAttribute('aria-selected', String(tab.dataset.mode === key))
+        tab.setAttribute('aria-pressed', String(tab.dataset.mode === key))
       })
       if (modeTitle) modeTitle.textContent = MODES[key].title
       if (modeBody) modeBody.textContent = MODES[key].body
