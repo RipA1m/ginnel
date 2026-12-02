@@ -348,7 +348,8 @@
 
 @media (max-width: 760px) {
   .nav {
-    max-height: calc(100dvh - 64px);
+    max-height: calc(100vh - 66px);
+    max-height: calc(100dvh - 66px);
     overflow-y: auto;
     overscroll-behavior: contain;
   }

@@ -99,23 +99,15 @@ const PLATFORMS = [
   { label: 'iOS', pattern: /ios|\.ipa\b/i },
 ]
 
-let releaseRequest = null
-
+// Fetched fresh on every open so a newly tagged release shows up without a
+// page reload; GitHub allows plenty of unauthenticated reads for one visitor.
 function getReleases() {
-  if (!releaseRequest) {
-    releaseRequest = fetch(RELEASES_API, {
-      headers: { Accept: 'application/vnd.github+json' },
-    })
-      .then((response) => {
-        if (!response.ok) throw new Error(`GitHub responded ${response.status}`)
-        return response.json()
-      })
-      .catch((error) => {
-        releaseRequest = null
-        throw error
-      })
-  }
-  return releaseRequest
+  return fetch(RELEASES_API, {
+    headers: { Accept: 'application/vnd.github+json' },
+  }).then((response) => {
+    if (!response.ok) throw new Error(`GitHub responded ${response.status}`)
+    return response.json()
+  })
 }
 
 function el(tag, className, text) {
@@ -148,7 +140,14 @@ function humanSize(bytes) {
 
 function latestRelease(releases) {
   const published = releases.filter((release) => !release.draft)
-  return published.find((release) => !release.prerelease) ?? published[0] ?? null
+  const withAssets = published.filter((release) => (release.assets ?? []).length)
+  return (
+    withAssets.find((release) => !release.prerelease) ??
+    withAssets[0] ??
+    published.find((release) => !release.prerelease) ??
+    published[0] ??
+    null
+  )
 }
 
 function renderMenu(menu, release) {
@@ -218,7 +217,6 @@ const dropdowns = [...document.querySelectorAll('[data-dl]')].map((root) => ({
   root,
   button: root.querySelector('[data-dl-btn]'),
   menu: root.querySelector('[data-dl-menu]'),
-  loaded: false,
 }))
 
 function closeDropdown(entry) {
@@ -238,16 +236,10 @@ async function openDropdown(entry) {
   menu.hidden = false
   entry.button.setAttribute('aria-expanded', 'true')
 
-  if (entry.loaded) {
-    focusMenu(menu, entry.button)
-    return
-  }
-
   menu.replaceChildren(statusNote('dl__status', 'Reading GitHub Releases…'))
 
   try {
     const releases = await getReleases()
-    entry.loaded = true
     renderMenu(menu, latestRelease(releases))
   } catch {
     menu.replaceChildren(
@@ -281,7 +273,10 @@ for (const entry of dropdowns) {
   })
 
   menu.addEventListener('click', (event) => {
-    if (event.target.closest('a')) closeDropdown(entry)
+    if (!event.target.closest('a')) return
+    closeDropdown(entry)
+    // The link opens in a new tab; return focus to the visible trigger.
+    button.focus()
   })
 }
 
