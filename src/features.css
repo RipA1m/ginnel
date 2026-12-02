@@ -145,6 +145,11 @@
   border-bottom-color: var(--lamp);
 }
 
+.dl__menu.is-up {
+  top: auto;
+  bottom: calc(100% + 10px);
+}
+
 .dl--cta .dl__menu {
   right: auto;
   left: 0;

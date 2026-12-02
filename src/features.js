@@ -157,7 +157,7 @@ function renderMenu(menu, release) {
     menu.append(
       statusNote(
         'dl__empty',
-        'No builds published yet. This list fills in the moment a release is tagged.',
+        'No builds published yet. Reopen this menu once a release is tagged.',
       ),
     )
     menu.append(link('dl__all', RELEASES_PAGE, 'Releases on GitHub ↗'))
@@ -213,6 +213,23 @@ function focusMenu(menu, trigger) {
   menu.querySelector('a')?.focus()
 }
 
+// Keep the list inside the viewport: open downwards when there is room, flip
+// above when there is not, and cap the height to the side it opens towards.
+function placeMenu(entry) {
+  const { menu, button } = entry
+  if (!menu || !button || menu.hidden) return
+  const margin = 10
+  const rect = button.getBoundingClientRect()
+  const below = window.innerHeight - rect.bottom - margin
+  const above = rect.top - margin
+  const cap = Math.min(560, window.innerHeight * 0.7)
+  const natural = Math.min(menu.scrollHeight, cap)
+  const openUp = natural > below && above > below
+  menu.classList.toggle('is-up', openUp)
+  const room = Math.max(140, openUp ? above : below)
+  menu.style.maxHeight = `${Math.min(cap, room)}px`
+}
+
 const dropdowns = [...document.querySelectorAll('[data-dl]')].map((root) => ({
   root,
   button: root.querySelector('[data-dl-btn]'),
@@ -237,10 +254,12 @@ async function openDropdown(entry) {
   entry.button.setAttribute('aria-expanded', 'true')
 
   menu.replaceChildren(statusNote('dl__status', 'Reading GitHub Releases…'))
+  placeMenu(entry)
 
   try {
     const releases = await getReleases()
     renderMenu(menu, latestRelease(releases))
+    placeMenu(entry)
   } catch {
     menu.replaceChildren(
       statusNote('dl__status', 'Couldn’t reach GitHub. Try again in a moment.'),
@@ -295,3 +314,7 @@ document.addEventListener('keydown', (event) => {
 // The header menu can be closed without touching the download button; drop any
 // open release list with it so it is not waiting open next time.
 window.addEventListener('ginnel:close-menus', () => closeAll())
+
+window.addEventListener('resize', () => {
+  for (const entry of dropdowns) placeMenu(entry)
+})
