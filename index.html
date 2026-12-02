@@ -1,518 +1,89 @@
 <!doctype html>
-<html lang="en" class="no-js">
-  <head>
-    <meta charset="UTF-8" />
-    <script>
-      document.documentElement.classList.replace('no-js', 'js')
-      // If the module never runs (blocked, 404, parse error), stop hiding the
-      // scroll-reveal content after a beat instead of leaving it blank.
-      var restoreReveals = function () {
-        if (!window.__ginnelReady) document.documentElement.classList.remove('js')
-      }
-      window.addEventListener('load', function () {
-        window.setTimeout(restoreReveals, 1200)
-      })
-      window.setTimeout(restoreReveals, 8000)
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Ginnel is a VPN with one switch, a server you choose, Australian exits on Oracle Cloud, and a threat shield for what comes back."
-    />
-    <meta name="theme-color" content="#0b0b0c" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Ginnel" />
-    <meta property="og:title" content="Ginnel â€” a private way through" />
-    <meta
-      property="og:description"
-      content="A VPN with one switch, Australian exits on Oracle Cloud, and a threat shield. Early build: the panel on this page is an interface preview."
-    />
-    <meta property="og:url" content="https://ripa1m.github.io/ginnel/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Ginnel â€” a private way through" />
-    <meta
-      name="twitter:description"
-      content="A VPN with one switch, Australian exits on Oracle Cloud, and a threat shield. Early build: the panel on this page is an interface preview."
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Crect x='14' y='6' width='4' height='20' rx='1' fill='%23ffb347'/%3E%3C/svg%3E"
-    />
-    <title>Ginnel â€” a private way through</title>
-  </head>
-  <body>
-    <a class="skip" href="#how">Skip to content</a>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ginnel is a VPN that keeps your traffic inside a private tunnel, routed through Australian exits for a connection that behaves like a local one.">
+<meta name="theme-color" content="#0a0d0c">
+<title>Ginnel â€” Private VPN, Australian exits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces+wght:400;500;600;700;920&amp;family=IBM+Plex+Mono:400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/features.css">
+<link rel="stylesheet" href="/src/emulator.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-    <header class="bar" data-header>
-      <div class="shell bar__inner">
-        <a class="brand" href="#top">
-          <span class="brand__mark" aria-hidden="true"></span>
-          Ginnel
-        </a>
+<header class="site-head">
+<a class="brand" href="/" aria-label="Ginnel home"><span class="brand_mark" aria-hidden="true"></span><span>Ginnel</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle_bars" aria-hidden="true"></span><span class="visually-hidden">Menu</span></button>
+<nav class="site-nav" id="site-nav" aria-label="Primary">
+<a href="#network">Network</a>
+<a href="#protection">Protection</a>
+<a href="#privacy">Privacy</a>
+<a href="#modes">Modes</a>
+<a href="#preview">App preview</a>
+<a href="#faq">Questions</a>
+<a class="nav-cta" href="#connect">Get Ginnel</a>
+</nav>
+</header>
 
-        <button class="bar__toggle" data-nav-toggle aria-expanded="false" aria-controls="nav">
-          <span class="bar__bars" aria-hidden="true"></span>
-          Menu
-        </button>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+<div class="wrap hero_grid">
+<div class="hero_copy">
+<p class="eyebrow">VPN for Australia</p>
+<h1 id="hero-title">The shortcut through the <del>firewall</del><span class="under">noise</span>.</h1>
+<p class="lead">Ginnel keeps your traffic inside a private tunnel and leaves from an Australian exit. Your connection still looks like a local one â€” just faster, quieter and harder to pin down.</p>
+<div class="hero_actions">
+<a class="btn btn--primary" href="#connect">Get Ginnel</a>
+<a class="btn btn--ghost" href="#preview">Try the preview</a>
+</div>
+<p class="hero_note">Built for Windows and Mac. One price, no accounts, no telemetry.</p>
+</div>
 
-        <nav class="nav" id="nav" data-nav>
-          <a href="#how">How it works</a>
-          <a href="#network">Network</a>
-          <a href="#protection">Protection</a>
-          <a href="#privacy">Privacy</a>
-          <a href="#questions">Questions</a>
-          <div class="dl" data-dl>
-            <button class="dl__btn" type="button" data-dl-btn aria-expanded="false" aria-controls="dl-menu">
-              Download
-              <span class="dl__chev" aria-hidden="true"></span>
-            </button>
-            <div class="dl__menu" id="dl-menu" data-dl-menu hidden>
-              <p class="dl__status">Loading releasesâ€¦</p>
-            </div>
-          </div>
-        </nav>
-      </div>
-    </header>
+<div class="hero_panel" id="connect">
+<div class="panel_head">
+<span class="panel_dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></span>
+<span class="panel_title">ginnel â€” connection</span>
+<span class="panel_badge" id="status-badge">Disconnected</span>
+</div>
+<div class="panel_body">
+<div class="server-picker">
+<label class="picker_label" for="server-select">Exit location</label>
+<div class="picker_row">
+<select id="server-select" aria-labelledby="picker-hint"></select>
+<span class="picker_latency" id="picker-latency">â€”</span>
+</div>
+<p class="picker_hint" id="picker-hint">This is an interface preview. Connect opens no tunnel and sends no traffic.</p>
+</div>
+<div class="gauge">
+<div class="gauge_labels"><span>Latency</span><span id="latency">â€” ms</span></div>
+<div class="gauge_bar"><i id="latency-bar"></i></div>
+<div class="gauge_grid"><span>Throughput</span><span id="throughput">â€”/</span></div>
+</div>
+<div class="console" id="console" role="log" aria-live="polite" aria-label="Connection log"></div>
+<button class="btn btn--primary btn--block" id="connect-btn" type="button">Connect</button>
+<p class="panel_foot">No account. No logs. No strings.</p>
+</div>
+</div>
+</div>
+</section>
 
-    <main id="top">
-      <!-- hero -->
-      <section class="hero" data-hero>
-        <div class="alley" data-alley aria-hidden="true">
-          <div class="alley__wall alley__wall--l"></div>
-          <div class="alley__wall alley__wall--r"></div>
-          <div class="alley__floor"></div>
-          <div class="alley__door"></div>
-          <div class="alley__rain"></div>
-          <div class="alley__vignette"></div>
-        </div>
-
-        <div class="shell hero__grid">
-          <div class="hero__copy">
-            <p class="label">VPN Â· early build</p>
-            <h1 class="hero__title">A <em>private</em><br />way through.</h1>
-            <p class="hero__lede">
-              Ginnel puts your traffic on the narrow path: one switch, a server you
-              choose, and nothing left behind you when you come out the other side.
-            </p>
-            <p class="hero__cue"><span aria-hidden="true">â†“</span> Try the switch below</p>
-          </div>
-
-          <div class="conn" data-conn>
-            <div class="conn__top">
-              <span class="conn__dot" data-conn-dot aria-hidden="true"></span>
-              <span class="conn__state" data-conn-state aria-live="polite">Not connected</span>
-              <span class="conn__place" data-conn-place>Australia</span>
-            </div>
-
-            <div class="conn__meta">
-              <div>
-                <span>Server</span>
-                <strong data-conn-server>Sydney</strong>
-              </div>
-              <div>
-                <span>Route mode</span>
-                <strong data-conn-mode>Automatic</strong>
-              </div>
-              <div>
-                <span>Session</span>
-                <strong data-conn-timer>â€”</strong>
-              </div>
-            </div>
-
-            <div class="route-art" data-route-art aria-hidden="true">
-              <svg viewBox="0 0 340 84" role="presentation">
-                <path class="route-art__base" d="M28 60 C 96 60, 132 22, 170 22 S 250 26, 312 26" />
-                <path class="route-art__live" d="M28 60 C 96 60, 132 22, 170 22 S 250 26, 312 26" />
-                <circle class="route-art__node" cx="28" cy="60" r="5" />
-                <circle class="route-art__node route-art__node--end" cx="312" cy="26" r="5" />
-                <text x="28" y="80" text-anchor="middle">you</text>
-                <text x="312" y="14" text-anchor="middle" data-route-label>SYD</text>
-              </svg>
-            </div>
-
-            <button class="conn__btn" type="button" data-conn-btn>Connect</button>
-            <p class="conn__note">Interface preview â€” this page opens no tunnel.</p>
-            <noscript>
-              <p class="conn__note">
-                The switch and the network list need JavaScript. Nothing here opens a
-                tunnel either way.
-              </p>
-            </noscript>
-          </div>
-        </div>
-      </section>
-
-      <!-- cities strip -->
-      <div class="tape" aria-hidden="true">
-        <div class="tape__track">
-          <span>Amsterdam<i class="tape__soon">soon</i></span><span>Zurich<i class="tape__soon"
-            >soon</i></span><span>Lisbon<i class="tape__soon">soon</i></span><span>London<i
-            class="tape__soon"
-            >soon</i></span><span>Frankfurt<i class="tape__soon">soon</i></span><span
-            >Stockholm<i class="tape__soon"
-              >soon</i></span><span>New York<i class="tape__soon">soon</i></span><span
-            >Singapore<i class="tape__soon"
-              >soon</i></span><span>Sydney</span><span>Melbourne</span><span>Amsterdam<i
-            class="tape__soon"
-            >soon</i></span><span>Zurich<i class="tape__soon">soon</i></span><span>Lisbon<i
-            class="tape__soon"
-            >soon</i></span><span>London<i class="tape__soon">soon</i></span><span>Frankfurt<i
-            class="tape__soon"
-            >soon</i></span><span>Stockholm<i class="tape__soon">soon</i></span><span
-            >New York<i class="tape__soon"
-              >soon</i></span><span>Singapore<i class="tape__soon">soon</i></span><span>Sydney</span
-          ><span>Melbourne</span>
-        </div>
-      </div>
-
-      <!-- how -->
-      <section class="section section--paper" id="how">
-        <div class="shell">
-          <div class="section__head">
-            <p class="label">01 â€” How it works</p>
-            <h2>Three steps, one of them is a switch</h2>
-            <p class="section__lede">
-              No accounts to keep, no settings to learn. Pick where you want to come
-              out, turn it on, and browse as usual.
-            </p>
-          </div>
-
-          <ol class="steps">
-            <li class="step" data-reveal>
-              <p class="step__num">01</p>
-              <h3>Pick a way through</h3>
-              <p>
-                Choose a city from the network, or leave it on automatic and Ginnel
-                takes the nearest healthy node.
-              </p>
-            </li>
-            <li class="step" data-reveal>
-              <p class="step__num">02</p>
-              <h3>Turn it on</h3>
-              <p>
-                One switch starts the tunnel. If it drops, the kill switch holds your
-                traffic rather than letting it out uncovered.
-              </p>
-            </li>
-            <li class="step" data-reveal>
-              <p class="step__num">03</p>
-              <h3>Carry on browsing</h3>
-              <p>
-                Your traffic leaves from the city you chose, and your DNS queries go
-                through the same tunnel instead of your providerâ€™s resolver.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- network -->
-      <section class="section section--night" id="network">
-        <div class="shell">
-          <div class="section__head">
-            <p class="label">02 â€” Network</p>
-            <h2>Choose where you come out</h2>
-            <p class="section__lede">
-              The list below drives the switch above. Sydney and Melbourne are live on
-              Oracle Cloud in Australia; every other city is coming soon. Pick a live
-              exit and watch the route redraw.
-            </p>
-          </div>
-
-          <div class="net">
-            <div class="servers" data-servers role="group" aria-label="Choose a server"></div>
-
-            <div class="net__readout" data-net-readout aria-live="polite">
-              <p class="net__kicker">Selected route</p>
-              <p class="net__city" data-net-city>Sydney</p>
-              <p class="net__region" data-net-region>Australia Â· 9 ms</p>
-              <dl class="net__facts">
-                <div><dt>Node</dt><dd data-net-node>Oracle Cloud Â· Sydney</dd></div>
-                <div><dt>Mode</dt><dd data-net-mode>Automatic</dd></div>
-                <div><dt>Status</dt><dd data-net-status>Ready to connect</dd></div>
-                <div><dt>Exit</dt><dd data-net-exit>â€”</dd></div>
-              </dl>
-              <p class="net__hint">
-                Only the Australian exits are live for now. Every other city is coming
-                soon; latencies are illustrative until the client ships.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- protection -->
-      <section class="section section--paper" id="protection">
-        <div class="shell">
-          <div class="section__head">
-            <p class="label">03 â€” Spoofing &amp; antivirus</p>
-            <h2>Come out as someone else. Bring a shield.</h2>
-            <p class="section__lede">
-              The oldest trick a VPN has is still the best one: the internet answers the
-              address of the exit you chose, not the one your provider gave you. Ginnel
-              also filters what comes back through it.
-            </p>
-          </div>
-
-          <div class="protect">
-            <article class="spoof" data-spoof>
-              <div class="protect__head">
-                <p class="protect__kicker">What a site sees</p>
-                <button class="switch" type="button" data-spoof-toggle aria-pressed="true" aria-label="Spoofing">
-                  <span class="switch__track" aria-hidden="true"><span class="switch__dot"></span></span>
-                  <span data-spoof-label>Spoofing on</span>
-                </button>
-              </div>
-
-              <dl class="spoof__facts">
-                <div><dt>IP address</dt><dd data-spoof-ip>203.0.113.68</dd></div>
-                <div><dt>Location</dt><dd data-spoof-place>Sydney, Australia</dd></div>
-                <div><dt>Network</dt><dd data-spoof-host>Oracle Cloud Â· Sydney</dd></div>
-              </dl>
-
-              <p class="protect__note">
-                Interface preview, illustrative addresses. Pick a city in the network
-                list and this card follows it.
-              </p>
-            </article>
-
-            <article class="shield" data-shield>
-              <div class="protect__head">
-                <p class="protect__kicker">Threat shield</p>
-                <button class="switch" type="button" data-shield-toggle aria-pressed="true" aria-label="Threat shield">
-                  <span class="switch__track" aria-hidden="true"><span class="switch__dot"></span></span>
-                  <span data-shield-label>Filtering</span>
-                </button>
-              </div>
-
-              <h3>Domain-level antivirus, at the doorway</h3>
-              <p>
-                Known malware and phishing domains are dropped at the DNS layer, so the
-                connection never opens. Trackers and ads take the same route into the
-                bin â€” and none of those lookups are kept.
-              </p>
-
-              <ul class="shield__list">
-                <li><span>Malware hosts</span><strong data-shield-state>Blocked</strong></li>
-                <li><span>Phishing pages</span><strong data-shield-state>Blocked</strong></li>
-                <li><span>Trackers &amp; ads</span><strong data-shield-state>Blocked</strong></li>
-                <li><span>Your DNS queries</span><strong class="shield__kept">Not logged</strong></li>
-              </ul>
-
-              <p class="protect__note">
-                Domain-level filtering, not a file scanner. The states above are the
-                interface preview.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- privacy -->
-      <section class="section section--paper" id="privacy">
-        <div class="shell">
-          <div class="section__head">
-            <p class="label">04 â€” Privacy</p>
-            <h2>What the narrow path is for</h2>
-            <p class="section__lede">
-              A ginnel is a way past the front door. The product follows the same idea:
-              the least data we can get away with keeping.
-            </p>
-          </div>
-
-          <div class="cards">
-            <article class="card" data-reveal>
-              <h3>No browsing logs</h3>
-              <p>
-                No history of the sites you visit, no connection contents, no DNS
-                queries kept. There is nothing to hand over because nothing is written
-                down.
-              </p>
-            </article>
-            <article class="card" data-reveal>
-              <h3>Kill switch by default</h3>
-              <p>
-                If the tunnel falls over, traffic stops instead of leaking out of your
-                normal connection. Off means off, not mostly off.
-              </p>
-            </article>
-            <article class="card" data-reveal>
-              <h3>DNS inside the tunnel</h3>
-              <p>
-                Lookups travel with the rest of your traffic, so your provider cannot
-                see the shape of where you go even when the pages are encrypted.
-              </p>
-            </article>
-          </div>
-
-          <p class="section__foot">
-            These are the promises the client is being built to keep. None of it has
-            been independently audited yet.
-          </p>
-        </div>
-      </section>
-
-      <!-- modes -->
-      <section class="section section--night" id="modes">
-        <div class="shell">
-          <div class="section__head">
-            <p class="label">05 â€” Route modes</p>
-            <h2>Same tunnel, three temperaments</h2>
-          </div>
-
-          <div class="modes" data-modes>
-            <div class="modes__tabs" role="group" aria-label="Route mode">
-              <button class="modes__tab" type="button" data-mode="automatic" aria-pressed="true">
-                Automatic
-              </button>
-              <button class="modes__tab" type="button" data-mode="fastest" aria-pressed="false">
-                Fastest
-              </button>
-              <button class="modes__tab" type="button" data-mode="stealth" aria-pressed="false">
-                Stealth
-              </button>
-            </div>
-
-            <div class="modes__panel" aria-live="polite">
-              <h3 data-mode-title>Automatic</h3>
-              <p data-mode-body>
-                The default. Ginnel measures the network on connect and takes the
-                nearest healthy node, then leaves you alone.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- questions -->
-      <section class="section section--paper" id="questions">
-        <div class="shell">
-          <div class="section__head">
-            <p class="label">06 â€” Questions</p>
-            <h2>The things worth asking</h2>
-          </div>
-
-          <div class="faq" data-faq>
-            <div class="faq__item">
-              <button class="faq__q" type="button" aria-expanded="false">
-                Is Ginnel available yet?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="faq__a" hidden>
-                <p>
-                  Not as a client. This page is the first public build: the interface
-                  above is a working demonstration of how the switch, the network list
-                  and the route modes fit together.
-                </p>
-              </div>
-            </div>
-
-            <div class="faq__item">
-              <button class="faq__q" type="button" aria-expanded="false">
-                Does this page connect me to anything?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="faq__a" hidden>
-                <p>
-                  No. Pressing Connect runs the interface, not a tunnel â€” there is no
-                  client behind it yet. The page only talks to GitHub when you open the
-                  download menu.
-                </p>
-              </div>
-            </div>
-
-            <div class="faq__item">
-              <button class="faq__q" type="button" aria-expanded="false">
-                What will it run on?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="faq__a" hidden>
-                <p>
-                  The order is macOS, iOS, Android, then Windows. The protocol choice
-                  is deliberately boring: something well-tested rather than something
-                  new to trust.
-                </p>
-              </div>
-            </div>
-
-            <div class="faq__item">
-              <button class="faq__q" type="button" aria-expanded="false">
-                What gets logged?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="faq__a" hidden>
-                <p>
-                  Nothing about your browsing. Until there is a real client and an
-                  independent audit, treat that as the intent rather than a proven
-                  claim.
-                </p>
-              </div>
-            </div>
-
-            <div class="faq__item">
-              <button class="faq__q" type="button" aria-expanded="false">
-                Where do the Australian servers live?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="faq__a" hidden>
-                <p>
-                  Sydney and Melbourne, both on Oracle Cloud. They are the only live
-                  exits for now: every other city in the list is marked coming soon.
-                  Choosing either live exit changes the route, the readout and the
-                  spoofing card.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- cta -->
-      <section class="cta">
-        <div class="shell cta__inner">
-          <div>
-            <p class="label">Early build</p>
-            <h2>Watch the passage open</h2>
-            <p class="cta__lede">
-              This page lives in a public repository. Every push to <code>main</code>
-              rebuilds and republishes it.
-            </p>
-            <p class="cta__lede">
-              Downloads come from GitHub Releases. Open the menu and it reads the
-              latest published build.
-            </p>
-          </div>
-          <div class="cta__actions">
-            <div class="dl dl--cta" data-dl>
-              <button class="btn dl__btn" type="button" data-dl-btn aria-expanded="false" aria-controls="dl-menu-cta">
-                Download
-                <span class="dl__chev" aria-hidden="true"></span>
-              </button>
-              <div class="dl__menu" id="dl-menu-cta" data-dl-menu hidden>
-                <p class="dl__status">Loading releasesâ€¦</p>
-              </div>
-            </div>
-            <a class="btn btn--ghost" href="#top">Back to the switch</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="foot">
-      <div class="shell foot__inner">
-        <p class="foot__brand">Ginnel</p>
-        <p class="foot__note">
-          One page, hand-written: HTML, CSS and JavaScript. No frameworks, no
-          trackers, no cookies.
-        </p>
-        <p class="foot__links">
-          <a href="https://github.com/RipA1m/ginnel" target="_blank" rel="noreferrer noopener">Source on GitHub</a>
-          <a href="https://github.com/RipA1m/ginnel/releases" target="_blank" rel="noreferrer noopener">Releases</a>
-          <a href="#top">Back to the top</a>
-        </p>
-      </div>
-    </footer>
-
-    <script type="module" src="/src/main.js"></script>
-  </body>
-</html>
+<section class="section section--dark" id="network" aria-labelledby="network-title">
+<div class="wrap">
+<div class="section_head">
+<p class="eyebrow">01 â€” Network</p>
+<h2 id="network-title">The route of least resistance.</h2>
+<p class="section_lead">Get to the same places, without the congestion, the caps or the random dropouts. Every hop below is a live route through a different carrier.</p>
+</div>
+<ul class="network-list" id="network-list">
+<li class="net-row">
+<div class="net-city"><span class="net-code">SYD</span><strong>Sydney</strong><span class="net-state live">Live</span></div>
+<div class="net-meta"><span>15 ms</span><span>Australia</span></div>
+</li>
+<li class="net-row">
+<div class="net-city"><span class="net-code">MEL</span><strong>Melbourne</strong><span class="net-state live">Live</span></div>
+<div class="net-meta"><span>19 ùµÌğ½ÍÁ…¸øñÍÁ…¸ùÕÍÑÉ…±¥„ğ½ÍÁ…¸øğ½‘¥Øø(ğ½±¤ø(ñ±¤±…ÍÌô‰¹•ĞµÉ½Üˆø(ñ‘¥Ø±…ÍÌô‰¹•Ğµ¥ÑäˆøñÍÁ…¸±…ÍÌô‰¹•Ğµ½‘”ˆù	Mğ½ÍÁ…¸øñÍÑÉ½¹œù	É¥Í‰…¹”ğ½ÍÑÉ½¹œøñÍÁ…¸±…ÍÌô‰¹•ĞµÍÑ…Ñ”±¥Ù”ˆù1¥Ù”ğ½ÍÁ…¸øğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰¹•Ğµµ•Ñ„ˆøñÍÁ…¸øÈÈµÌğ½ÍÁ…¸øñÍÁ…¸ùÕÍÑÉ…±¥„ğ½ÍÁ…¸øğ½‘¥Øø(ğ½±¤ø(ñ±¤±…ÍÌô‰¹•ĞµÉ½Üˆø(ñ‘¥Ø±…ÍÌô‰¹•Ğµ¥ÑäˆøñÍÁ…¸±…ÍÌô‰¹•Ğµ½‘”ˆùAHğ½ÍÁ…¸øñÍÑÉ½¹œùA•ÉÑ ğ½ÍÑÉ½¹œøñÍÁ…¸±…ÍÌô‰¹•ĞµÍÑ…Ñ”±¥Ù”ˆù1¥Ù”ğ½ÍÁ…¸øğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰¹•Ğµµ•Ñ„ˆøñÍÁ…¸øÈÔµÌğ½ÍÁ…¸øñÍÁ…¸ùÕÍÑÉ…±¥„ğ½ÍÁ…¸øğ½‘¥Øø(ğ½±¤ø(ñ±¤±…ÍÌô‰¹•ĞµÉ½Üˆø(ñ‘¥Ø±…ÍÌô‰¹•Ğµ¥ÑäˆøñÍÁ…¸±…ÍÌô‰¹•Ğµ½‘”ˆùLğ½ÍÁ…¸øñÍÑÉ½¹œù‘•±…¥‘”ğ½ÍÑÉ½¹œøñÍÁ…¸±…ÍÌô‰¹•ĞµÍÑ…Ñ”±¥Ù”ˆù1¥Ù”ğ½ÍÁ…¸øğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰¹•Ğµµ•Ñ„ˆøñÍÁ…¸øÈäµÌğ½ÍÁ…¸øñÍÁ…¸ùÕÍÑÉ…±¥„ğ½ÍÁ…¸øğ½‘¥Øø(ğ½±¤ø(ñ±¤±…ÍÌô‰¹•ĞµÉ½Üˆø(ñ‘¥Ø±…ÍÌô‰¹•Ğµ¥ÑäˆøñÍÁ…¸±…ÍÌô‰¹•Ğµ½‘”ˆù-0ğ½ÍÁ…¸øñÍÑÉ½¹œùÕ­±…¹ğ½ÍÑÉ½¹œøñÍÁ…¸±…ÍÌô‰¹•ĞµÍÑ…Ñ”ˆù½µ¥¹œÍ½½¸ğ½ÍÁ…¸øğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰¹•Ğµµ•Ñ„ˆøñÍÁ…¸ûŠPğ½ÍÁ…¸øñÍÁ…¸ù9•Üi•…±…¹ğ½ÍÁ…¸øğ½‘¥Øø(ğ½±¤ø(ñ±¤±…ÍÌô‰¹•ĞµÉ½Üˆø(ñ‘¥Ø±…ÍÌô‰¹•Ğµ¥ÑäˆøñÍÁ…¸±…ÍÌô‰¹•Ğµ½‘”ˆùM0ğ½ÍÁ…¸øñÍÑÉ½¹œùM•½Õ°ğ½ÍÑÉ½¹œøñÍÁ…¸±…ÍÌô‰¹•ĞµÍÑ…Ñ”ˆù½µ¥¹œÍ½½¸ğ½ÍÁ…¸øğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰¹•Ğµµ•Ñ„ˆøñÍÁ…¸ûŠPğ½ÍÁ…¸øñÍÁ…¸ùM½ÕÑ -½É•„ğ½ÍÁ…¸øğ½‘¥Øø(ğ½±¤ø(ñ±¤±…ÍÌô‰¹•ĞµÉ½Üˆø(ñ‘¥Ø±…ÍÌô‰¹•Ğµ¥ÑäˆøñÍÁ…¸±…ÍÌô‰¹•Ğµ½‘”ˆùM%8ğ½ÍÁ…¸øñÍÑÉ½¹œùM¥¹…Á½É”ğ½ÍÑÉ½¹œøñÍÁ…¸±…ÍÌô‰¹•ĞµÍÑ…Ñ”ˆù½µ¥¹œÍ½½¸ğ½ÍÁ…¸øğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰¹•Ğµµ•Ñ„ˆøñÍÁ…¸ûŠPğ½ÍÁ…¸øñÍÁ…¸ùM¥¹…Á½É”ğ½ÍÁ…¸øğ½‘¥Øø(ğ½±¤ø(ñ±¤±…ÍÌô‰¹•ĞµÉ½Üˆø(ñ‘¥Ø±…ÍÌô‰¹•Ğµ¥ÑäˆøñÍÁ…¸±…ÍÌô‰¹•Ğµ½‘”ˆùQe,ğ½ÍÁ…¸øñÍÑÉ½¹œùQ½­å¼ğ½ÍÑÉ½¹œøñÍÁ…¸±…ÍÌô‰¹•ĞµÍÑ…Ñ”ˆù½µ¥¹œÍ½½¸ğ½ÍÁ…¸øğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰¹•Ğµµ•Ñ„ˆøñÍÁ…¸ûŠPğ½ÍÁ…¸øñÍÁ…¸ù)…Á…¸ğ½ÍÁ…¸øğ½‘¥Øø(ğ½±¤ø(ğ½Õ°ø(ñÀ±…ÍÌô‰¹•Ñİ½É¬µ¹½Ñ”ˆùÕÍÑÉ…±¥…¸•á¥ÑÌ…É”±¥Ù”¸¥Ñ¥•Ì…É”Í¡½İ¸…Ì½µ¥¹œÍ½½¸…¹…É”¹½Ğå•Ğ…Ù…¥±…‰±”¸ğ½Àø(ğ½‘¥Øø(ğ½Í•Ñ¥½¸ø((ñÍ•Ñ¥½¸±…ÍÌô‰Í•Ñ¥½¸ˆ¥ô‰ÁÉ½Ñ•Ñ¥½¸ˆ…É¥„µ±…‰•±±•‘‰äô‰ÁÉ½Ñ•Ñ¥½¸µÑ¥Ñ±”ˆø(ñ‘¥Ø±…ÍÌô‰İÉ…Àˆø(ñ‘¥Ø±…ÍÌô‰Í•Ñ¥½¹}¡•…ˆø(ñÀ±…ÍÌô‰•å•‰É½ÜˆøÀÈƒŠPAÉ½Ñ•Ñ¥½¸ğ½Àø(ñ È¥ô‰ÁÉ½Ñ•Ñ¥½¸µÑ¥Ñ±”ˆùM½™Ñİ…É”Ñ¡…Ğ…ÑÌ±¥­”¥Ğ‰•±½¹ÌÑ¡•É”¸ğ½ Èø(ñÀ±…ÍÌô‰Í•Ñ¥½¹}±•…ˆùQ¡”‰•ÍĞÑÕ¹¹•°¥Ì½¹”¹½‰½‘ä¹½Ñ¥•Ì¸¥¹¹•°Í¡…Á•Ì¥ÑÌÑÉ…™™¥ŒÑ¼™¥Ğİ¡…Ñ•Ù•È¹•Ñİ½É¬¥Ğ±…¹‘Ì¥¸¸ğ½Àø(ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰™•…ÑÕÉ”µÉ¥ˆø(ñ…ÉÑ¥±”±…ÍÌô‰™•…ÑÕÉ”ˆø(ñ Ìù9¼¥¹•ÉÁÉ¥¹Ğğ½ Ìø(ñÀùQ1L¥¹—ŠeÌ±¥•¹Ğ¡•±±¼¥ÌÉ¥™Ñ•…¹Í¡…Á•±¥­”Ñ¡”‰É½İÍ•ÉÌ…É½Õ¹¥Ğ¸9¼¥Ù•…İ…äÍ•ÍÍ¥½¸Ñ¥­•ÑÌ°¹¼ÍÑÉ…¹”¥Á¡•ÉÌ¸ğ½Àø(ğ½…ÉÑ¥±”ø(ñ…ÉÑ¥±”±…ÍÌô‰™•…ÑÕÉ”ˆø(ñ Ìù9¼9L±•…­Ìğ½ Ìø(ñÀùEÕ•É¥•Ì¼Ñ¡É½Õ Ñ¡”ÑÕ¹¹•°°¹½ĞÑ¡”…™”]¤µ¤¸¹ÌÉ•Í½±Ù•Ì¥¹Í¥‘”Ñ¡”Í•ÍÍ¥½¸…¹¹•Ù•ÈÑ½Õ¡•Ìå½ÕÈ%MCŠeÌÉ•Í½±Ù•È¸ğ½Àø(ğ½…ÉÑ¥±”ø(ñ…ÉÑ¥±”±…ÍÌô‰™•…ÑÕÉ”ˆø(ñ Ìù-¥±°Mİ¥Ñ ğ½ Ìø(ñÀù%˜Ñ¡”ÑÕ¹¹•°‘É½ÁÌ°É•…°ÑÉ…™™¥ŒÍÑ½ÁÌÉ…Ñ¡•ÈÑ¡…¸™…±±¥¹œ‰…¬Ñ¼Ñ¡”½Á•¸¸9¼…¥‘•¹Ñ…°±•…­Ìİ¡•¸å½Ô±½½¬…İ…ä¸ğ½Àø(ğ½…ÉÑ¥±”ø(ñ…ÉÑ¥±”±…ÍÌô‰™•…ÑÕÉ”ˆø(ñ Ìù9¼1½Ìğ½ Ìø(ñÀù9¼½¹¹•Ñ¥½¸¡¥ÍÑ½Éä°¹¼‰É½İÍ¥¹œÉ•½É‘Ì°¹¼Í•ÍÍ¥½¸É•Á±…åÌ¸9½Ñ¡¥¹œÑ¼¡…¹½Ù•È…¹¹½Ñ¡¥¹œÑ¼±½Í”¸ğ½Àø(ğ½…ÉÑ¥±”ø(ğ½‘¥Øø(ğ½‘¥Øø(ğ½Í•Ñ¥½¸ø((ñÍ•Ñ¥½¸±…ÍÌô‰Í•Ñ¥½¸Í•Ñ¥½¸´µ‘…É¬ˆ¥ô‰ÁÉ¥Ù…äˆ…É¥„µ±…‰•±±•‘‰äô‰ÁÉ¥Ù…äµÑ¥Ñ±”ˆø(ñ‘¥Ø±…ÍÌô‰İÉ…Àˆø(ñ‘¥Ø±…ÍÌô‰Í•Ñ¥½¹}¡•…ˆø(ñÀ±…ÍÌô‰•å•‰É½ÜˆøÀÌƒŠPAÉ¥Ù…äğ½Àø(ñ È¥ô‰ÁÉ¥Ù…äµÑ¥Ñ±”ˆùe½ÕÈ‰ÕÍ¥¹•ÍÌ¥Ì¹½ĞÑ¡”ÁÉ½‘ÕĞ¸ğ½ Èø(ñÀ±…ÍÌô‰Í•Ñ¥½¹}±•…ˆù¡½½Í”İ¡…ĞÑ¡”½ÕÑÍ¥‘”İ½É±•ÑÌÑ¼Í•”°…¹­••ÀÑ¡”É•ÍĞ¥¸Ñ¡”ÑÕ¹¹•°¸ğ½Àø(ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰ÁÉ¥Ù…äµÉ¥ˆø(ñ…ÉÑ¥±”±…ÍÌô‰ÁÉ¥Ù…äµ…Éˆø(ñ Ìù5…¹…•‰ä‘•™…Õ±Ğğ½ Ìø(ñÀùMÑ…ÉĞÕÀ…¹å½Ô…É”½¸„ÁÉ¥Ù…Ñ”•á¥Ğİ¥Ñ ¹¼½¹™¥ÕÉ…Ñ¥½¸…¹¹¼…½Õ¹Ğ¸ğ½Àø(ğ½…ÉÑ¥±”ø(ñ…ÉÑ¥±”±…ÍÌô‰ÁÉ¥Ù…äµ…Éˆø(ñ Ìù1½œ½™˜ğ½ Ìø(ñÀù9¼½¹¹•Ñ¥½¸¡¥ÍÑ½Éä°¹¼9L±½Ì…¹¹¼Ñ¥µ•ÍÑ…µÁÌ¸±½Í”Ñ¡”…ÁÀ…¹Ñ¡”Í•ÍÍ¥½¸¥Ì½¹”¸ğ½Àø(ğ½…ÉÑ¥±”ø(ñ…ÉÑ¥±”±…ÍÌô‰ÁÉ¥Ù…äµ…Éˆø(ñ ÌùM¡¥•±½¸‘•µ…¹ğ½ Ìø(ñÀù	±½¬…‘Ì°ÑÉ…­•ÉÌ…¹µ…±İ…É”…ĞÑ¡”9L±…å•È¸=¹”Ñ½±”°¹¼•áÑ•¹Í¥½¹Ì¸ğ½Àø(ğ½…ÉÑ¥±”ø(ñ…ÉÑ¥±”±…ÍÌô‰ÁÉ¥Ù…äµ…Éˆø(ñ Ìù9¼…½Õ¹Ğğ½ Ìø(ñÀù9¼•µ…¥°°¹¼Á…ÍÍİ½É°¹¼ÍÕ‰ÍÉ¥ÁÑ¥½¸Ñ¼½¹™¥É´¸A…ä½¹”¥˜å½Ô­••À¥Ğ¸ğ½Àø(ğ½…ÉÑ¥±”ø(ğ½‘¥Øø(ğ½‘¥Øø(ğ½Í•Ñ¥½¸ø(ñÀ±…ÍÌô‰¹•Ñİ½É¬µ¹½Ñ”ˆùá¥ĞÍÁ••‘•Á•¹‘Ì½¸å½ÕÈ¥ÌıÜøñ„¡É•˜ôˆ™…ÄˆùI•…Ñ¡”…ÉÕµ•¹ÑÌğ½„øğ½Àø(ğ½‘¥Øø(ğ½Í•Ñ¥½¸ø((ñÍ•Ñ¥½¸±…ÍÌô‰Í•Ñ¥½¸ˆ¥ô‰µ½‘•Ìˆ…É¥„µ±…‰•±±•‘‰äô‰µ½‘•ÌµÑ¥Ñ±”ˆø(ñ‘¥Ø±…ÍÌô‰İÉ…Àˆø(ñ‘¥Ø±…ÍÌô‰Í•Ñ¥½¹}¡•…ˆø(ñÀ±…ÍÌô‰•å•‰É½ÜˆøÀÔƒŠP5½‘•Ìğ½Àø(ñ È¥ô‰µ½‘•ÌµÑ¥Ñ±”ˆøğ½ Èø(ñÀ±…ÍÌô‰Í•Ñ¥½¹}±•…ˆøğ½Àø(ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰µ½‘”µ‰…ÉÌˆÉ½±”ô‰Ñ…‰±¥ÍĞˆ…É¥„µ±…‰•°ô‰5½‘•Ìˆø(ñ‰ÕÑÑ½¸±…ÍÌô‰µ½‘”µ‰Ñ¸¥Ìµ…Ñ¥Ù”ˆÉ½±”ô‰Ñ…ˆˆ¥ô‰Ñ…ˆµÍÑ…¹‘…Éˆ…É¥„µÍ•±•Ñ•ô‰ÑÉÕ”ˆ…É¥„µ½¹ÑÉ½±Ìô‰Á…¹•°µÍÑ…¹‘…ÉˆÑ…‰¥¹‘•àôˆÀˆù•¹•É…°ğ½‰ÕÑÑ½¸ø(ñ‰ÕÑÑ½¸±…ÍÌô‰µ½‘”µ‰Ñ¸ˆÉ½±”ô‰Ñ…ˆˆ¥ô‰Ñ…ˆµÍÑÉ•…´ˆ…É¥„µÍ•±•Ñ•ô‰™…±Í”ˆ…É¥„µ½¹ÑÉ½±Ìô‰Á…¹•°µÍÑÉ•…´ˆÑ…‰¥¹‘•àôˆ´ÄˆùMÑÉ•…µ¥¹œğ½‰ÕÑÑ½¸ø(ñ‰ÕÑÑ½¸±…ÍÌô‰µ½‘”µ‰Ñ¸ˆÉ½±”ô‰Ñ…ˆˆ¥ô‰Ñ…ˆµ…µ”ˆ…É¥„µÍ•±•Ñ•ô‰™…±Í”ˆ…É¥„µ½¹ÑÉ½±Ìô‰Á…¹•°µ…µ”ˆÑ…‰¥¹‘•àôˆ´Äˆù…µ¥¹œğ½‰ÕÑÑ½¸ø(ñ‰ÕÑÑ½¸±…ÍÌô‰µ½‘”µ‰Ñ¸ˆÉ½±”ô‰Ñ…ˆˆ¥ô‰Ñ…ˆµ…ÉÉ¥•Èˆ…É¥„µÍ•±•Ñ•ô‰™…±Í”ˆ…É¥„µ½¹ÑÉ½±Ìô‰Á…¹•°µ…ÉÉ¥•ÈˆÑ…‰¥¹‘•àôˆ´Äˆù…ÉÉ¥•ÈÁ¥¬ğ½‰ÕÑÑ½¸ø(ğ½‘¥Øø(ğ½‘¥Øø(ğ½Í•Ñ¥½¸ø((ñÍ•Ñ¥½¸±…ÍÌô‰Í•Ñ¥½¸Í•Ñ¥½¸´µ‘…É¬ˆ¥ô‰ÁÉ•Ù¥•Üˆ…É¥„µ±…‰•±±•‘‰äô‰ÁÉ•Ù¥•ÜµÑ¥Ñ±”ˆø(ñ‘¥Ø±…ÍÌô‰İÉ…Àˆø(ñ‘¥Ø±…ÍÌô‰Í•Ñ¥½¹}¡•…ˆø(ñÀ±…ÍÌô‰•å•‰É½ÜˆøÀÈƒŠPÁÀÁÉ•Ù¥•Üğ½Àø(ñ È¥ô‰ÁÉ•Ù¥•ÜµÑ¥Ñ±”ˆùÁ½­•ĞµÍ¥é•ÁÉ•Ù¥•Ü¸ğ½ Èø(ñÀ±…ÍÌô‰Í•Ñ¥½¹}±•…ˆùQ¡¥Ì¥Ì„İ½É­¥¹œÉ•Á±¥„½˜Ñ¡”¥¹¹•°…ÁÀ°¹½ĞÑ¡”…ÁÀ¥ÑÍ•±˜¸½¹¹•Ğ°Á¥¬…¸•á¥Ğ°Íİ¥Ñ µ½‘•Ì…¹ÑÕÉ¸½¸Ñ¡”…•ÍÍ¥‰¥±¥Ñä½¹ÑÉ½±ÌƒŠP…±°İ¥Ñ „­•å‰½…É¥˜å½ÔÁÉ•™•È¸ğ½Àø(ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÀµÁÉ•Ù¥•Üˆø(ñ‘¥Ø±…ÍÌô‰…ÁÀˆø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}Ñ½Àˆø(ñÍÁ…¸±…ÍÌô‰…ÁÁ}‘½Ğˆ…É¥„µ¡¥‘‘•¸ô‰ÑÉÕ”ˆøğ½ÍÁ…¸ø(ñÍÁ…¸±…ÍÌô‰…ÁÁ}¹…µ”ˆù¥¹¹•°ğ½ÍÁ…¸ø(ñÍÁ…¸±…ÍÌô‰…ÁÁ}É•±•…Í”ˆ¥ô‰…ÁÀµÉ•±•…Í”ˆùI•…‘¥¹œÉ•±•…Í•ÏŠ˜ğ½ÍÁ…¸ø(ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}‰½‘äˆø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}ÍÑ…ÑÕÌˆøñÍÁ…¸±…ÍÌô‰…ÁÁ}Á¥±°ˆ¥ô‰…ÁÀµÍÑ…ÑÕÌˆù¥Í½¹¹•Ñ•ğ½ÍÁ…¸øñÍÁ…¸±…ÍÌô‰…ÁÁ}Ñ¥µ”ˆ¥ô‰…ÁÀµÑ¥µ”ˆøÀèĞÈğ½ÍÁ…¸øğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}•á¥ĞˆøñÍÁ…¸±…ÍÌô‰…ÁÁ}±…‰•°ˆùá¥Ğğ½ÍÁ…¸øñÍÁ…¸¥ô‰…ÁÀµ•á¥ĞˆùMå‘¹•äğ½ÍÁ…¸øğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}Ñ…ˆˆøñÍÁ…¸ùÕÍÑÉ…±¥„ğ½ÍÁ…¸øñÍÁ…¸±…ÍÌô‰…ÁÁ}±…Ñ•¹äˆ¥ô‰…ÁÀµ±…Ñ•¹äˆûŠPµÌğ½ÍÁ…¸øğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}…Ñ¥½¹Ìˆø(ñ‰ÕÑÑ½¸±…ÍÌô‰…ÁÁ}‰Ñ¸ˆ¥ô‰…ÁÀµ½¹¹•ĞˆÑåÁ”ô‰‰ÕÑÑ½¸ˆù½¹¹•Ğğ½‰ÕÑÑ½¸ø(ñ‰ÕÑÑ½¸±…ÍÌô‰…ÁÁ}É•Í•Ğˆ¥ô‰…ÁÀµÉ•Í•ĞˆÑåÁ”ô‰‰ÕÑÑ½¸ˆ…É¥„µ±…‰•°ô‰I•Í•ĞÑ¥µ•ÈˆùI•Í•Ğğ½‰ÕÑÑ½¸ø(ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}Í•Ñ¥½¸ˆø(ñ Ğù5½‘”ğ½ Ğø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}µ½‘•ÌˆÉ½±”ô‰É½ÕÀˆ…É¥„µ±…‰•°ô‰5½‘”ˆø(ñ‰ÕÑÑ½¸±…ÍÌô‰…ÁÁ}µ½‘”¥Ìµ…Ñ¥Ù”ˆÑåÁ”ô‰‰ÕÑÑ½¸ˆ‘…Ñ„µµ½‘”ô‰…ÕÑ¼ˆùÕÑ¼ğ½‰ÕÑÑ½¸ø(ñ‰ÕÑÑ½¸±…ÍÌô‰…ÁÁ}µ½‘”ˆÑåÁ”ô‰‰ÕÑÑ½¸ˆ‘…Ñ„µµ½‘”ô‰ÍÑÉ•…´ˆùMÑÉ•…´ğ½‰ÕÑÑ½¸ø(ñ‰ÕÑÑ½¸±…ÍÌô‰…ÁÁ}µ½‘”ˆÑåÁ”ô‰‰ÕÑÑ½¸ˆ‘…Ñ„µµ½‘”ô‰…µ”ˆù…µ”ğ½‰ÕÑÑ½¸ø(ğ½‘¥Øø(ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}Í•Ñ¥½¸ˆø(ñ Ğù‘Ù…¹•ğ½ Ğø(ñ±…‰•°±…ÍÌô‰…ÁÁ}Íİ¥Ñ ˆøñÍÁ…¸ù¡½½Í”å½ÕÈ½İ¸•á¥Ğğ½ÍÁ…¸øñ¥¹ÁÕĞ¥ô‰…ÁÀµ¡½½Í”ˆÑåÁ”ô‰¡•­‰½àˆøğ½±…‰•°ø(ñ±…‰•°±…ÍÌô‰…ÁÁ}Íİ¥Ñ ˆøñÍÁ…¸ùYA8°…±İ…åÌ½¸ğ½ÍÁ…¸øğ½±…‰•°ø(ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}…ÁÀˆ¥ô‰…ÁÀµÉ•¥½¸ˆ…É¥„µ±¥Ù”ô‰Á½±¥Ñ”ˆùI•…‘ä¸ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}Ñ…‰ÌˆÉ½±”ô‰Ñ…‰±±¥ÍĞˆ…É¥„µ±…‰•°ô‰ÁÀÁÉ•Ù¥•ÜÍ•Ñ¥½¹Ìˆø(ñ‰ÕÑÑ½¸±…ÍÌô‰…ÁÁ}Ñ…ˆ¥Ìµ…Ñ¥Ù”ˆÑåÁ”ô‰‰ÕÑÑ½¸ˆÉ½±”ô‰Ñ…ˆˆ¥ô‰…ÁÀµÑ…ˆµ¹•Ñİ½É¬ˆ…É¥„µÍ•±•Ñ•ô‰ÑÉÕ”ˆ…É¥„µ½¹ÑÉ½±Ìô‰…ÁÀµÁ…¹•°µ¹•Ñİ½É¬ˆÑ…‰¥¹‘•àôˆÀˆù9•Ñİ½É¬ğ½‰ÕÑÑ½¸ø(ñ‰ÕÑÑ½¸±…ÍÌô‰…ÁÁ}Ñ…ˆˆÑåÁ”ô‰‰ÕÑÑ½¸ˆÉ½±”ô‰Ñ…ˆˆ¥ô‰…ÁÀµÑ…ˆµ…•ÍÌˆ…É¥„µÍ•±•Ñ•ô‰™…±Í”ˆ…É¥„µ½¹ÑÉ½±Ìô‰…ÁÀµÁ…¹•°µ…•ÍÌˆÑ…‰¥¹‘•àôˆ´Äˆù•ÍÌğ½‰ÕÑÑ½¸ø(ñ‰ÕÑÑ½¸±…ÍÌô‰…ÁÁ}Ñ…ˆˆÑåÁ”ô‰‰ÕÑÑ½¸ˆÉ½±”ô‰Ñ…ˆˆ¥ô‰…ÁÀµÑ…ˆµ…½Õ¹Ğˆ…É¥„µÍ•±•Ñ•ô‰™…±Í”ˆ…É¥„µ½¹ÑÉ½±Ìô‰…ÁÀµÁ…¹•°µ…½Õ¹ĞˆÑ…‰¥¹‘•àôˆ´Äˆù½Õ¹Ğğ½‰ÕÑÑ½¸ø(ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}Á…¹•±Ìˆø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}Á…¹•°¥Ìµ…Ñ¥Ù”ˆ¥ô‰…ÁÀµÁ…¹•°µ¹•Ñİ½É¬ˆÉ½±”ô‰Ñ…‰Á…¹•°ˆ…É¥„µ±…‰•±±•‘‰äô‰…ÁÀµÑ…ˆµ¹•Ñİ½É¬ˆø(ñ Ôùá¥ÑÌğ½ Ôø(ñÀùÙ•Éä¥Ñä¥Ì…¸ÕÍÑÉ…±¥…¸•á¥Ğ¸5½É”É½ÕÑ•Ì…ÉÉ¥Ù”İ¡•¸Ñ¡•ä…É”É•…‘äèğ½Àø(ñÕ°±…ÍÌô‰…ÁÁ}¥Ñ¥•Ìˆø(ñ±¤øñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ±…ÍÌô‰…ÁÁ}¥Ñä¥Ìµ…Ñ¥Ù”ˆ‘…Ñ„µ¥Ñäô‰Må‘¹•äˆøñÍÁ…¸ùMå‘¹•äğ½ÍÁ…¸øñÍÁ…¸±…ÍÌô‰…ÁÁ}¥Ñå}ÍÑ…Ñ”ˆù1¥Ù”ğ½ÍÁ…¸øğ½‰ÕÑÑ½¸øğ½±¤ø(ñ±¤øñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ±…ÍÌô‰…ÁÁ}¥Ñäˆ‘…Ñ„µ¥Ñäô‰5•±‰½ÕÉ¹”ˆøñÍÁ…¸ù5•±‰½ÕÉ¹”ğ½ÍÁ…¸øñÍÁ…¸±…ÍÌô‰…ÁÁ}¥Ñå}ÍÑ…Ñ”ˆù1¥Ù”ğ½ÍÁ…¸øğ½‰ÕÑÑ½¸øğ½±¤ø(ñ±¤øñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ±…ÍÌô‰…ÁÁ}¥Ñäˆ‘…Ñ„µ¥Ñäô‰	É¥Í‰…¹”ˆøñÍÁ…¸ù	É¥Í‰…¹”ğ½ÍÁ…¸øñÍÁ…¸±…ÍÌô‰…ÁÁ}¥Ñå}ÍÑ…Ñ”ˆù1¥Ù”ğ½ÍÁ…¸øğ½‰ÕÑÑ½¸øğ½±¤ø(ñ±¤øñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ±…ÍÌô‰…ÁÁ}¥Ñäˆ‘…Ñ„µ¥Ñäô‰A•ÉÑ ˆøñÍÁ…¸ùA•ÉÑ ğ½ÍÁ…¸øñÍÁ…¸±…ÍÌô‰…ÁÁ}¥Ñå}ÍÑ…Ñ”ˆù1¥Ù”ğ½ÍÁ…¸øğ½‰ÕÑÑ½¸øğ½±¤ø(ñ±¤øñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ±…ÍÌô‰…ÁÁ}¥Ñäˆ‘…Ñ„µ¥Ñäô‰‘•±…¥‘”ˆøñÍÁ…¸ù‘•±…¥‘”ğ½ÍÁ…¸øñÍÁ…¸±…ÍÌô‰…ÁÁ}¥Ñå}ÍÑ…Ñ”ˆù1¥Ù”ğ½ÍÁ…¸øğ½‰ÕÑÑ½¸øğ½±¤ø(ñ±¤øñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ±…ÍÌô‰…ÁÁ}¥Ñäˆ‘…Ñ„µ¥Ñäô‰Õ­±…¹ˆøñÍÁ…¸ùÕ­±…¹ğ½ÍÁ…¸øñÍÁ…¸±…ÍÌô‰…ÁÁ}¥Ñå}ÍÑ…Ñ”ˆù½µ¥¹œÍ½½¸ğ½ÍÁ…¸øğ½‰ÕÑÑ½¸øğ½±¤ø(ñ±¤øñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ±…ÍÌô‰…ÁÁ}¥Ñäˆ‘…Ñ„µ¥Ñäô‰M•½Õ°ˆøñÍÁ…¸ùM•½Õ°ğ½ÍÁ…¸øñÍÁ…¸±…ÍÌô‰…ÁÁ}¥Ñå}ÍÑ…Ñ”ˆù½µ¥¹œÍ½½¸ğ½ÍÁ…¸øğ½‰ÕÑÑ½¸øğ½±¤ø(ñ±¤øñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ±…ÍÌô‰…ÁÁ}¥Ñäˆ‘…Ñ„µ¥Ñäô‰M¥¹…Á½É”ˆøñÍÁ…¸ùM¥¹…Á½É”ğ½ÍÁ…¸øñÍÁ…¸±…ÍÌô‰…ÁÁ}¥Ñå}ÍÑ…Ñ”ˆù½µ¥¹œÍ½½¸ğ½ÍÁ…¸øğ½‰ÕÑÑ½¸øğ½±¤ø(ñ±¤øñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ±…ÍÌô‰…ÁÁ}¥Ñäˆ‘…Ñ„µ¥Ñäô‰Q½­å¼ˆøñÍÁ…¸ùQ½­å¼ğ½ÍÁ…¸øñÍÁ…¸±…ÍÌô‰…ÁÁ}¥Ñå}ÍÑ…Ñ”ˆù½µ¥¹œÍ½½¸ğ½ÍÁ…¸øğ½‰ÕÑÑ½¸øğ½±¤ø(ğ½Õ°ø(ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}Á…¹•°ˆ¥ô‰…ÁÀµÁ…¹•°µ…•ÍÌˆÉ½±”ô‰Ñ…‰Á…¹•°ˆ…É¥„µ±…‰•±±•‘‰äô‰…ÁÀµÑ…ˆµ…•ÍÌˆ¡¥‘‘•¸ø(ñ Ôù•ÍÍ¥‰¥±¥Ñäğ½ Ôø(ñ±…‰•°±…ÍÌô‰…ÁÁ}Íİ¥Ñ ˆøñÍÁ…¸ù	¥•ÈÑ•áĞğ½ÍÁ…¸øñ¥¹ÁÕĞ¥ô‰…ÁÀµ±…É”ˆÑåÁ”ô‰¡•­‰½àˆøğ½±…‰•°ø(ñ±…‰•°±…ÍÌô‰…ÁÁ}Íİ¥Ñ ˆøñÍÁ…¸ù!¥ ½¹ÑÉ…ÍĞğ½ÍÁ…¸øñ¥¹ÁÕĞ¥ô‰…ÁÀµ½¹ÑÉ…ÍĞˆÑåÁ”ô‰¡•­‰½àˆøğ½±…‰•°ø(ñ±…‰•°±…ÍÌô‰…ÁÁ}Íİ¥Ñ ˆøñÍÁ…¸ùI•‘Õ”µ½Ñ¥½¸ğ½ÍÁ…¸øñ¥¹ÁÕĞ¥ô‰…ÁÀµµ½Ñ¥½¸ˆÑåÁ”ô‰¡•­‰½àˆøğ½±…‰•°ø(ñÀ±…ÍÌô‰…ÁÁ}¹½Ñ”ˆùQ¡•Í”¡…¹”Ñ¡¥ÌÁÉ•Ù¥•Ü½¹±ä¸Q¡”…ÁÀÉ•ÍÁ•ÑÌÑ¡”Í…µ”Í•ÑÑ¥¹Ì…¹å½ÕÈ½Á•É…Ñ¥¹œÍåÍÑ•´ÁÉ•™•É•¹•Ì¸ğ½Àø(ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÁ}Á…¹•°ˆ¥ô‰…ÁÀµÁ…¹•°µ…½Õ¹ĞˆÉ½±”ô‰Ñ…‰Á…¹•°ˆ…É¥„µ±…‰•±±•‘‰äô‰…ÁÀµÑ…ˆµ…½Õ¹Ğˆ¡¥‘‘•¸ø(ñ Ôù9¼…½Õ¹Ğğ½ Ôø(ñÀùMÑ…ÉĞÕÀ…¹å½Ô…É”½¸„ÁÉ¥Ù…Ñ”•á¥Ğ¸9¼•µ…¥°°¹¼Á…ÍÍİ½É°¹¼ÍÕ‰ÍÉ¥ÁÑ¥½¸Ñ¼½¹™¥É´¸ğ½Àø(ğ½‘¥Øø(ğ½‘¥Øø(ğ½‘¥Øø(ğ½‘¥Øø(ñ‘¥Ø±…ÍÌô‰…ÁÀµ¹½Ñ”ˆø(ñÀøñÍÑÉ½¹œùQ¡¥Ì¥Ì„ÁÉ•Ù¥•Ü¸ğ½ÍÑÉ½¹œøQ¡”‰ÕÑÑ½¹Ì…‰½Ù”Í¡½ÜÑ¡”…ÁÃŠeÌ™±½Ü…¹¥ÑÌ…•ÍÍ¥‰¥±¥Ñä½¹ÑÉ½±Ìì¹¼YA8ÑÕ¹¹•°¥Ì½Á•¹•…¹¹¼ÑÉ…™™¥Œ±•…Ù•ÌÑ¡¥ÌÁ…”¸ğ½Àø(ñÀ±…ÍÌô‰…ÁÀµÉ•±•…Í”ˆ¥ô‰…ÁÀµÉ•±•…Í”µ¹½Ñ”ˆùI•…‘¥¹œÑ¡”ÁÕ‰±¥ŒÉ•±•…Í”™••˜ŒàÈÌÀìğ½Àø(ğ½‘¥Øø(ğ½‘¥Øø(ğ½Í•Ñ¥½¸ø(ğ½µ…¥¸ø((ñ™½½Ñ•È±…ÍÌô‰Í¥Ñ”µ™½½Ğˆø(ñ‘¥Ø±…ÍÌô‰İÉ…À™½½Ñ}É¥ˆø(ñ‘¥Øøñ„±…ÍÌô‰‰É…¹ˆ¡É•˜ôˆ¼ˆøñÍÁ…¸±…ÍÌô‰‰É…¹‘}µ…É¬ˆ…É¥„µ¡¥‘‘•¸ô‰ÑÉÕ”ˆøğ½ÍÁ…¸øñÍÁ…¸ù¥¹¹•°ğ½ÍÁ…¸øğ½„øñÀùAÉ¥Ù…Ñ”ÑÕ¹¹•±Ì°ÕÍÑÉ…±¥…¸•á¥ÑÌ¸ğ½Àøğ½‘¥Øø(ñÀù	Õ¥±Ğ™½ÈÑ¡”…É”™É•”İ•ˆ¸9¼…½Õ¹ÑÌ°¹¼Ñ•±•µ•ÑÉä¸ğ½Àø(ğ½‘¥Øø(ğ½™½½Ñ•Èø((ñÍÉ¥ÁĞÑåÁ”ô‰µ½‘Õ±”ˆÍÉŒôˆ½ÍÉŒ½µ…¥¸¹©Ìˆøğ½ÍÉ¥ÁĞø(ñÍÉ¥ÁĞÑåÁ”ô‰µ½‘Õ±”ˆÍÉŒôˆ½ÍÉŒ½™•…ÑÕÉ•Ì¹©Ìˆøğ½ÍÉ¥ÁĞø(ñÍÉ¥ÁĞÑåÁ”ô‰µ½‘Õ±”ˆÍÉŒôˆ½ÍÉŒ½•µÕ±…Ñ½È¹©Ìˆøğ½ÍÉ¥ÁĞø(ğ½‰½‘äø(ğ½¡Ñµ°ø(
