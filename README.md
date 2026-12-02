@@ -6,10 +6,14 @@ framework, no accounts, no database.
 **Live (automatic, straight from this repo):** <https://ripa1m.github.io/ginnel/>
 **Mirror:** <https://ginnel-gk6u8s.freebuff.site>
 
-The connection panel is an interface preview: pressing Connect runs the state
-machine on the page and opens no tunnel. The network latencies and the FAQ are
-placeholder copy until the client exists — edit `SERVERS` in `src/main.js` and
-the questions in `index.html` when the real numbers land.
+The connection panel and the phone-sized app preview are interface previews:
+pressing Connect runs a state machine on the page and opens no tunnel. The
+network latencies and the FAQ are placeholder copy until the public numbers
+land — edit `SERVERS` in `src/main.js` and the questions in `index.html` when
+they do. The app preview reads the public GitHub Releases feed when it scrolls
+into view, so a public beta published in this repository is named there without
+a code change; a release kept in a private repository is neither named nor
+linked.
 
 ## How an edit goes live
 
@@ -61,9 +65,9 @@ pinned in the workflow, Vite is pinned exactly in `package.json`, and
 
 ## Where things live
 
-- `index.html` — hero and connection panel, how it works, network list,
-  spoofing and threat-shield cards, privacy cards, route modes, FAQ, call to
-  action and the header download menu.
+- `index.html` — hero and connection panel, how it works, the app-preview
+  phone, network list, spoofing and threat-shield cards, privacy cards, route
+  modes, FAQ, call to action and the header download menu.
 - `src/style.css` — the whole look: night palette, the brick alley, the
   connection panel, responsive rules.
 - `src/main.js` — `SERVERS` and `MODES` data plus the connection state machine,
@@ -72,5 +76,11 @@ pinned in the workflow, Vite is pinned exactly in `package.json`, and
   download menu (the header and call-to-action menus share it).
 - `src/features.css` — styles for the download menu, Oracle Cloud badges and
   the two protection cards.
+- `src/releases.js` — the public GitHub Releases reader shared by the download
+  menu and the app preview.
+- `src/emulator.js` — the app-preview phone: connection state, tabs, AU-only
+  exits, accessibility switches and the GitHub Releases status line.
+- `src/emulator.css` — the phone frame, app screen and its responsive, large
+  text, high-contrast and reduced-motion states.
 - `.github/workflows/deploy.yml` — build, publish and live check.
 - `worker/index.js` + `deploy.json` — the Freebuff Sites asset worker.
