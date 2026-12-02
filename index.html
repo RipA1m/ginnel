@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <script>
       document.documentElement.classList.replace('no-js', 'js')
+      // If the module never runs (blocked, 404, parse error), stop hiding the
+      // scroll-reveal content after a beat instead of leaving it blank.
+      var restoreReveals = function () {
+        if (!window.__ginnelReady) document.documentElement.classList.remove('js')
+      }
+      window.addEventListener('load', function () {
+        window.setTimeout(restoreReveals, 1200)
+      })
+      window.setTimeout(restoreReveals, 8000)
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
@@ -58,7 +67,7 @@
 
         <div class="shell hero__grid">
           <div class="hero__copy">
-            <p class="label label--hero">VPN · early build</p>
+            <p class="label">VPN · early build</p>
             <h1 class="hero__title">A <em>private</em><br />way through.</h1>
             <p class="hero__lede">
               Ginnel puts your traffic on the narrow path: one switch, a server you
@@ -92,7 +101,7 @@
             <div class="route-art" data-route-art aria-hidden="true">
               <svg viewBox="0 0 340 84" role="presentation">
                 <path class="route-art__base" d="M28 60 C 96 60, 132 22, 170 22 S 250 26, 312 26" />
-                <path class="route-art__live" data-route-line d="M28 60 C 96 60, 132 22, 170 22 S 250 26, 312 26" />
+                <path class="route-art__live" d="M28 60 C 96 60, 132 22, 170 22 S 250 26, 312 26" />
                 <circle class="route-art__node" cx="28" cy="60" r="5" />
                 <circle class="route-art__node route-art__node--end" cx="312" cy="26" r="5" />
                 <text x="28" y="80" text-anchor="middle">you</text>
@@ -100,7 +109,7 @@
               </svg>
             </div>
 
-            <button class="conn__btn" type="button" data-conn-btn aria-pressed="false">Connect</button>
+            <button class="conn__btn" type="button" data-conn-btn>Connect</button>
             <p class="conn__note">Interface preview — this page opens no tunnel.</p>
           </div>
         </div>
@@ -225,6 +234,11 @@
               </p>
             </article>
           </div>
+
+          <p class="section__foot">
+            These are the promises the client is being built to keep. None of it has
+            been independently audited yet.
+          </p>
         </div>
       </section>
 
@@ -237,14 +251,14 @@
           </div>
 
           <div class="modes" data-modes>
-            <div class="modes__tabs" role="tablist" aria-label="Route mode">
-              <button class="modes__tab" role="tab" type="button" data-mode="automatic" aria-selected="true">
+            <div class="modes__tabs" role="group" aria-label="Route mode">
+              <button class="modes__tab" type="button" data-mode="automatic" aria-pressed="true">
                 Automatic
               </button>
-              <button class="modes__tab" role="tab" type="button" data-mode="fastest" aria-selected="false">
+              <button class="modes__tab" type="button" data-mode="fastest" aria-pressed="false">
                 Fastest
               </button>
-              <button class="modes__tab" role="tab" type="button" data-mode="stealth" aria-selected="false">
+              <button class="modes__tab" type="button" data-mode="stealth" aria-pressed="false">
                 Stealth
               </button>
             </div>
@@ -337,6 +351,10 @@
             <p class="cta__lede">
               The site and the client live in the same repository. Every push to
               <code>main</code> rebuilds this page.
+            </p>
+            <p class="cta__lede">
+              There is no download yet: the client is the next thing to land, and this
+              page is the preview.
             </p>
           </div>
           <p class="cta__actions">
