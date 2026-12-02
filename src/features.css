@@ -26,6 +26,11 @@
   filter: brightness(1.06);
 }
 
+.dl__btn:focus-visible {
+  outline: 2px solid var(--stone);
+  outline-offset: 3px;
+}
+
 .dl__chev {
   width: 7px;
   height: 7px;
@@ -107,6 +112,12 @@
   color: var(--lamp);
 }
 
+.dl__item:focus-visible,
+.dl__all:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 3px;
+}
+
 .dl__name {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -177,9 +188,10 @@
 
 .protect__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px 16px;
 }
 
 .protect__kicker {
@@ -194,6 +206,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
   padding: 4px 0;
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -316,6 +329,11 @@
   color: #6f6555;
 }
 
+/* The CTA sits on a near-black field; the global focus colour vanishes there. */
+.cta :focus-visible {
+  outline-color: var(--lamp);
+}
+
 /* ---------------- responsive ---------------- */
 
 @media (max-width: 1000px) {
@@ -329,6 +347,12 @@
 }
 
 @media (max-width: 760px) {
+  .nav {
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
   .nav .dl {
     display: block;
     margin-top: 10px;
@@ -359,6 +383,11 @@
 }
 
 @media (max-width: 540px) {
+  .protect__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .spoof__facts div {
     flex-direction: column;
     gap: 2px;

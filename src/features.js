@@ -11,18 +11,9 @@ const spoofFields = spoofCard
   ? {
       ip: spoofCard.querySelector('[data-spoof-ip]'),
       place: spoofCard.querySelector('[data-spoof-place]'),
-      tz: spoofCard.querySelector('[data-spoof-tz]'),
       host: spoofCard.querySelector('[data-spoof-host]'),
     }
   : null
-
-const localZone = (() => {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Your local time'
-  } catch {
-    return 'Your local time'
-  }
-})()
 
 let exit = null
 let spoofing = true
@@ -39,19 +30,16 @@ function paintSpoof() {
     ? {
         ip: exit?.ip ?? '203.0.113.68',
         place: exit ? placeFor(exit) : 'Sydney, Australia',
-        tz: exit?.tz ?? 'Australia/Sydney',
         host: exit?.host ?? 'Oracle Cloud · Sydney',
       }
     : {
         ip: '203.0.113.7',
         place: 'Your city, as your provider lists it',
-        tz: localZone,
         host: 'Your own connection',
       }
 
   if (spoofFields.ip) spoofFields.ip.textContent = viewed.ip
   if (spoofFields.place) spoofFields.place.textContent = viewed.place
-  if (spoofFields.tz) spoofFields.tz.textContent = viewed.tz
   if (spoofFields.host) spoofFields.host.textContent = viewed.host
   if (spoofLabel) spoofLabel.textContent = spoofing ? 'Spoofing on' : 'Spoofing off'
   spoofToggle?.setAttribute('aria-pressed', String(spoofing))
@@ -137,6 +125,12 @@ function el(tag, className, text) {
   return node
 }
 
+function statusNote(className, text) {
+  const node = el('p', className, text)
+  node.setAttribute('role', 'status')
+  return node
+}
+
 function link(className, href, text) {
   const node = el('a', className, text)
   node.href = href
@@ -162,8 +156,7 @@ function renderMenu(menu, release) {
 
   if (!release) {
     menu.append(
-      el(
-        'p',
+      statusNote(
         'dl__empty',
         'No builds published yet. This list fills in the moment a release is tagged.',
       ),
@@ -172,7 +165,8 @@ function renderMenu(menu, release) {
     return
   }
 
-  menu.append(el('p', 'dl__head', `Latest release ${release.tag_name}`))
+  const kind = release.prerelease ? 'pre-release' : 'release'
+  menu.append(el('p', 'dl__head', `Latest ${kind} ${release.tag_name}`))
   if (release.published_at) {
     const when = new Date(release.published_at)
     menu.append(
@@ -196,7 +190,7 @@ function renderMenu(menu, release) {
   if (other.length) sections.push({ label: 'Other files', assets: other })
 
   if (!sections.length) {
-    menu.append(el('p', 'dl__empty', 'This release has no files attached yet.'))
+    menu.append(statusNote('dl__empty', 'This release has no files attached yet.'))
   }
 
   for (const section of sections) {
@@ -214,8 +208,9 @@ function renderMenu(menu, release) {
   menu.append(link('dl__all', RELEASES_PAGE, 'All releases on GitHub ↗'))
 }
 
-function focusMenu(menu) {
+function focusMenu(menu, trigger) {
   if (menu.hidden) return
+  if (trigger && document.activeElement !== trigger) return
   menu.querySelector('a')?.focus()
 }
 
@@ -244,11 +239,11 @@ async function openDropdown(entry) {
   entry.button.setAttribute('aria-expanded', 'true')
 
   if (entry.loaded) {
-    focusMenu(menu)
+    focusMenu(menu, entry.button)
     return
   }
 
-  menu.replaceChildren(el('p', 'dl__status', 'Reading GitHub Releases…'))
+  menu.replaceChildren(statusNote('dl__status', 'Reading GitHub Releases…'))
 
   try {
     const releases = await getReleases()
@@ -256,12 +251,12 @@ async function openDropdown(entry) {
     renderMenu(menu, latestRelease(releases))
   } catch {
     menu.replaceChildren(
-      el('p', 'dl__status', 'Couldn’t reach GitHub. Try again in a moment.'),
+      statusNote('dl__status', 'Couldn’t reach GitHub. Try again in a moment.'),
     )
     menu.append(link('dl__all', RELEASES_PAGE, 'Open releases ↗'))
   }
 
-  focusMenu(menu)
+  focusMenu(menu, entry.button)
 }
 
 for (const entry of dropdowns) {
@@ -281,6 +276,8 @@ for (const entry of dropdowns) {
     if (event.key !== 'Escape' || menu.hidden) return
     closeDropdown(entry)
     button.focus()
+    // Keep the header menu (and the focused trigger) where they are on mobile.
+    event.stopPropagation()
   })
 
   menu.addEventListener('click', (event) => {
