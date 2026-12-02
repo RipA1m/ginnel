@@ -1,4 +1,5 @@
 import './features.css'
+import { fetchReleases, RELEASES_PAGE } from './releases.js'
 
 /* ------------------------------------------------------------------ *
  * Spoofing card
@@ -88,9 +89,6 @@ paintShield()
  * Download menu, read straight from GitHub Releases
  * ------------------------------------------------------------------ */
 
-const RELEASES_API = 'https://api.github.com/repos/RipA1m/ginnel/releases?per_page=10'
-const RELEASES_PAGE = 'https://github.com/RipA1m/ginnel/releases'
-
 const PLATFORMS = [
   { label: 'macOS', pattern: /mac|darwin|\.dmg\b|\.pkg\b/i },
   { label: 'Windows', pattern: /windows|win64|win32|\.exe\b|\.msi\b/i },
@@ -98,17 +96,6 @@ const PLATFORMS = [
   { label: 'Android', pattern: /android|\.apk\b/i },
   { label: 'iOS', pattern: /ios|\.ipa\b/i },
 ]
-
-// Fetched fresh on every open so a newly tagged release shows up without a
-// page reload; GitHub allows plenty of unauthenticated reads for one visitor.
-function getReleases() {
-  return fetch(RELEASES_API, {
-    headers: { Accept: 'application/vnd.github+json' },
-  }).then((response) => {
-    if (!response.ok) throw new Error(`GitHub responded ${response.status}`)
-    return response.json()
-  })
-}
 
 function el(tag, className, text) {
   const node = document.createElement(tag)
@@ -257,7 +244,7 @@ async function openDropdown(entry) {
   placeMenu(entry)
 
   try {
-    const releases = await getReleases()
+    const releases = await fetchReleases()
     renderMenu(menu, latestRelease(releases))
     placeMenu(entry)
   } catch {
