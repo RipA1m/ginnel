@@ -616,6 +616,17 @@ section[id] {
   opacity: 0.6;
 }
 
+.tape__soon {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 1px 5px;
+  font-style: normal;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  vertical-align: 1px;
+  border: 1px solid rgba(255, 217, 164, 0.45);
+}
+
 @keyframes tape {
   to {
     transform: translateX(-50%);
@@ -756,6 +767,26 @@ section[id] {
 
 .server[aria-pressed='true'] .server__ms {
   color: var(--lamp);
+}
+
+.server.is-soon {
+  cursor: default;
+  color: rgba(230, 220, 200, 0.45);
+}
+
+.server.is-soon:hover {
+  background: transparent;
+}
+
+.server.is-soon .server__region {
+  color: rgba(230, 220, 200, 0.34);
+}
+
+.server__soon {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 179, 71, 0.62);
 }
 
 .net__readout {
