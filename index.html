@@ -125,6 +125,12 @@
 
             <button class="conn__btn" type="button" data-conn-btn>Connect</button>
             <p class="conn__note">Interface preview — this page opens no tunnel.</p>
+            <noscript>
+              <p class="conn__note">
+                The switch and the network list need JavaScript. Nothing here opens a
+                tunnel either way.
+              </p>
+            </noscript>
           </div>
         </div>
       </section>
@@ -363,8 +369,8 @@
             <p class="label">Early build</p>
             <h2>Watch the passage open</h2>
             <p class="cta__lede">
-              The site and the client live in the same repository. Every push to
-              <code>main</code> rebuilds this page.
+              This page lives in a public repository. Every push to <code>main</code>
+              rebuilds and republishes it.
             </p>
             <p class="cta__lede">
               There is no download yet: the client is the next thing to land, and this
