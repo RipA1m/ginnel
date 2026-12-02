@@ -1,17 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      document.documentElement.classList.replace('no-js', 'js')
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Ginnel — a field guide to the narrow ways between buildings: what they are, what they're called, and what to look for when you walk one at dusk."
+      content="Ginnel is a VPN with one switch and a server you choose — a private way through the open internet."
     />
     <meta name="theme-color" content="#0b0b0c" />
-    <title>Ginnel — a field guide to narrow ways</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Crect x='14' y='6' width='4' height='20' rx='1' fill='%23ffb347'/%3E%3C/svg%3E"
+    />
+    <title>Ginnel — a private way through</title>
   </head>
   <body>
-    <a class="skip" href="#words">Skip to content</a>
+    <a class="skip" href="#how">Skip to content</a>
 
     <header class="bar" data-header>
       <div class="shell bar__inner">
@@ -26,12 +33,12 @@
         </button>
 
         <nav class="nav" id="nav" data-nav>
-          <a href="#words">Words</a>
-          <a href="#anatomy">Anatomy</a>
-          <a href="#dusk">At dusk</a>
-          <a href="#notes">Notes</a>
+          <a href="#how">How it works</a>
+          <a href="#network">Network</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#questions">Questions</a>
           <a class="nav__gh" href="https://github.com/RipA1m/ginnel" target="_blank" rel="noreferrer noopener">
-            GitHub <span aria-hidden="true">↗</span>
+            Source <span aria-hidden="true">↗</span>
           </a>
         </nav>
       </div>
@@ -49,238 +56,295 @@
           <div class="alley__vignette"></div>
         </div>
 
-        <div class="shell hero__copy">
-          <p class="label label--hero">A field guide to the gaps</p>
-          <h1 class="hero__title">Gin<span class="hero__nel">nel</span></h1>
-          <p class="hero__ipa">/ˈɡɪn.əl/ <span>noun · northern English</span></p>
-          <p class="hero__lede">
-            A narrow passage between two buildings — the sort you cut down without
-            thinking, then can’t describe to anyone who didn’t grow up with the word.
-          </p>
-          <p class="hero__cue"><span aria-hidden="true">↓</span> Scroll, and walk it</p>
+        <div class="shell hero__grid">
+          <div class="hero__copy">
+            <p class="label label--hero">VPN · early build</p>
+            <h1 class="hero__title">A <em>private</em><br />way through.</h1>
+            <p class="hero__lede">
+              Ginnel puts your traffic on the narrow path: one switch, a server you
+              choose, and nothing left behind you when you come out the other side.
+            </p>
+            <p class="hero__cue"><span aria-hidden="true">↓</span> Try the switch below</p>
+          </div>
+
+          <div class="conn" data-conn>
+            <div class="conn__top">
+              <span class="conn__dot" data-conn-dot aria-hidden="true"></span>
+              <span class="conn__state" data-conn-state aria-live="polite">Not connected</span>
+              <span class="conn__place" data-conn-place>Automatic</span>
+            </div>
+
+            <div class="conn__meta">
+              <div>
+                <span>Server</span>
+                <strong data-conn-server>Amsterdam</strong>
+              </div>
+              <div>
+                <span>Route mode</span>
+                <strong data-conn-mode>Automatic</strong>
+              </div>
+              <div>
+                <span>Session</span>
+                <strong data-conn-timer>—</strong>
+              </div>
+            </div>
+
+            <div class="route-art" data-route-art aria-hidden="true">
+              <svg viewBox="0 0 340 84" role="presentation">
+                <path class="route-art__base" d="M28 60 C 96 60, 132 22, 170 22 S 250 26, 312 26" />
+                <path class="route-art__live" data-route-line d="M28 60 C 96 60, 132 22, 170 22 S 250 26, 312 26" />
+                <circle class="route-art__node" cx="28" cy="60" r="5" />
+                <circle class="route-art__node route-art__node--end" cx="312" cy="26" r="5" />
+                <text x="28" y="80" text-anchor="middle">you</text>
+                <text x="312" y="14" text-anchor="middle" data-route-label>AMS</text>
+              </svg>
+            </div>
+
+            <button class="conn__btn" type="button" data-conn-btn aria-pressed="false">Connect</button>
+            <p class="conn__note">Interface preview — this page opens no tunnel.</p>
+          </div>
         </div>
       </section>
 
-      <!-- tape -->
+      <!-- cities strip -->
       <div class="tape" aria-hidden="true">
         <div class="tape__track">
-          <span>snicket</span><span>jitty</span><span>tenfoot</span><span>twitten</span
-          ><span>vennel</span><span>chare</span><span>ope</span><span>shut</span
-          ><span>twitchel</span><span>entry</span><span>cut</span><span>wynd</span>
-          <span>snicket</span><span>jitty</span><span>tenfoot</span><span>twitten</span
-          ><span>vennel</span><span>chare</span><span>ope</span><span>shut</span
-          ><span>twitchel</span><span>entry</span><span>cut</span><span>wynd</span>
+          <span>Amsterdam</span><span>Zurich</span><span>Lisbon</span><span>London</span
+          ><span>Frankfurt</span><span>Stockholm</span><span>New York</span><span>Singapore</span>
+          <span>Amsterdam</span><span>Zurich</span><span>Lisbon</span><span>London</span
+          ><span>Frankfurt</span><span>Stockholm</span><span>New York</span><span>Singapore</span>
         </div>
       </div>
 
-      <!-- words -->
-      <section class="section section--paper" id="words">
+      <!-- how -->
+      <section class="section section--paper" id="how">
         <div class="shell">
           <div class="section__head">
-            <p class="label">01 — The word</p>
-            <h2>One gap, twelve names</h2>
+            <p class="label">01 — How it works</p>
+            <h2>Three steps, one of them is a switch</h2>
             <p class="section__lede">
-              Britain has never agreed on what to call the space between two
-              buildings. Pick a name and see where it lives.
+              No accounts to keep, no settings to learn. Pick where you want to come
+              out, turn it on, and browse as usual.
             </p>
           </div>
 
-          <div class="wordgrid">
-            <article class="def" data-reveal>
-              <h3 class="def__term">ginnel</h3>
-              <p class="def__ipa">also <em>gennel</em>, <em>guinnel</em>, <em>jennel</em></p>
-              <p class="def__body">
-                <strong>noun.</strong> A narrow passage between or behind buildings;
-                a cut-through barely wide enough for a person and a dog.
+          <ol class="steps">
+            <li class="step" data-reveal>
+              <p class="step__num">01</p>
+              <h3>Pick a way through</h3>
+              <p>
+                Choose a city from the network, or leave it on automatic and Ginnel
+                takes the nearest healthy node.
               </p>
-              <p class="def__origin">
-                Almost certainly <em>channel</em>, worn down by four centuries of
-                people saying it quickly.
+            </li>
+            <li class="step" data-reveal>
+              <p class="step__num">02</p>
+              <h3>Turn it on</h3>
+              <p>
+                One switch starts the tunnel. If it drops, the kill switch holds your
+                traffic rather than letting it out uncovered.
+              </p>
+            </li>
+            <li class="step" data-reveal>
+              <p class="step__num">03</p>
+              <h3>Carry on browsing</h3>
+              <p>
+                Your traffic leaves from the city you chose, and your DNS queries go
+                through the same tunnel instead of your provider’s resolver.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- network -->
+      <section class="section section--night" id="network">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label">02 — Network</p>
+            <h2>Choose where you come out</h2>
+            <p class="section__lede">
+              The list below drives the switch above. Pick a city and watch the route
+              redraw.
+            </p>
+          </div>
+
+          <div class="net">
+            <div class="servers" data-servers role="group" aria-label="Choose a server"></div>
+
+            <div class="net__readout" data-net-readout aria-live="polite">
+              <p class="net__kicker">Selected route</p>
+              <p class="net__city" data-net-city>Amsterdam</p>
+              <p class="net__region" data-net-region>Netherlands · 18 ms</p>
+              <dl class="net__facts">
+                <div><dt>Mode</dt><dd data-net-mode>Automatic</dd></div>
+                <div><dt>Status</dt><dd data-net-status>Ready to connect</dd></div>
+                <div><dt>Exit</dt><dd data-net-exit>—</dd></div>
+              </dl>
+              <p class="net__hint">
+                Latency figures here are illustrative until the client ships.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- privacy -->
+      <section class="section section--paper" id="privacy">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label">03 — Privacy</p>
+            <h2>What the narrow path is for</h2>
+            <p class="section__lede">
+              A ginnel is a way past the front door. The product follows the same idea:
+              the least data we can get away with keeping.
+            </p>
+          </div>
+
+          <div class="cards">
+            <article class="card" data-reveal>
+              <h3>No browsing logs</h3>
+              <p>
+                No history of the sites you visit, no connection contents, no DNS
+                queries kept. There is nothing to hand over because nothing is written
+                down.
               </p>
             </article>
+            <article class="card" data-reveal>
+              <h3>Kill switch by default</h3>
+              <p>
+                If the tunnel falls over, traffic stops instead of leaking out of your
+                normal connection. Off means off, not mostly off.
+              </p>
+            </article>
+            <article class="card" data-reveal>
+              <h3>DNS inside the tunnel</h3>
+              <p>
+                Lookups travel with the rest of your traffic, so your provider cannot
+                see the shape of where you go even when the pages are encrypted.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-            <div class="lex" data-lex>
-              <p class="lex__hint">Choose a name</p>
-              <div
-                class="lex__chips"
-                role="tablist"
-                aria-label="Regional names for a narrow passage"
-                data-lex-chips
-              ></div>
+      <!-- modes -->
+      <section class="section section--night" id="modes">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label">04 — Route modes</p>
+            <h2>Same tunnel, three temperaments</h2>
+          </div>
 
-              <div class="lex__readout" id="lex-readout" data-lex-readout aria-live="polite">
-                <p class="lex__term">ginnel</p>
-                <p class="lex__where">West Yorkshire · Lancashire · Greater Manchester</p>
-                <p class="lex__gloss">
-                  The passage between terraced houses: flagged, walled, and damp in
-                  the way only Yorkshire damp manages.
+          <div class="modes" data-modes>
+            <div class="modes__tabs" role="tablist" aria-label="Route mode">
+              <button class="modes__tab" role="tab" type="button" data-mode="automatic" aria-selected="true">
+                Automatic
+              </button>
+              <button class="modes__tab" role="tab" type="button" data-mode="fastest" aria-selected="false">
+                Fastest
+              </button>
+              <button class="modes__tab" role="tab" type="button" data-mode="stealth" aria-selected="false">
+                Stealth
+              </button>
+            </div>
+
+            <div class="modes__panel" data-mode-panel aria-live="polite">
+              <h3 data-mode-title>Automatic</h3>
+              <p data-mode-body>
+                The default. Ginnel measures the network on connect and takes the
+                nearest healthy node, then leaves you alone.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- questions -->
+      <section class="section section--paper" id="questions">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label">05 — Questions</p>
+            <h2>The things worth asking</h2>
+          </div>
+
+          <div class="faq" data-faq>
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false">
+                Is Ginnel available yet?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq__a" hidden>
+                <p>
+                  Not as a client. This page is the first public build: the interface
+                  above is a working demonstration of how the switch, the network list
+                  and the route modes fit together.
                 </p>
-                <p class="lex__eg">“Cut through the ginnel — you’ll be back before the kettle boils.”</p>
+              </div>
+            </div>
+
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false">
+                Does this page connect me to anything?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq__a" hidden>
+                <p>
+                  No. Pressing Connect runs the interface, not a tunnel — there is no
+                  client behind it yet, and the page makes no network requests of its
+                  own.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false">
+                What will it run on?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq__a" hidden>
+                <p>
+                  The order is macOS, iOS, Android, then Windows. The protocol choice
+                  is deliberately boring: something well-tested rather than something
+                  new to trust.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false">
+                What gets logged?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq__a" hidden>
+                <p>
+                  Nothing about your browsing. Until there is a real client and an
+                  independent audit, treat that as the intent rather than a proven
+                  claim.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- anatomy -->
-      <section class="section section--night" id="anatomy">
-        <div class="shell">
-          <div class="section__head">
-            <p class="label">02 — Anatomy</p>
-            <h2>What’s actually in there</h2>
-            <p class="section__lede">
-              Six things every ginnel has, whether or not anyone meant to put them
-              there. Tap a marker.
+      <!-- cta -->
+      <section class="cta">
+        <div class="shell cta__inner">
+          <div>
+            <p class="label">Early build</p>
+            <h2>Watch the passage open</h2>
+            <p class="cta__lede">
+              The site and the client live in the same repository. Every push to
+              <code>main</code> rebuilds this page.
             </p>
           </div>
-
-          <div class="anat">
-            <div class="anat__stage">
-              <svg class="anat__art" viewBox="0 0 960 560" role="img" aria-label="Diagram of a narrow passage between two brick walls, with a lit doorway at the far end">
-                <defs>
-                  <pattern id="brick" width="64" height="26" patternUnits="userSpaceOnUse">
-                    <rect width="64" height="26" fill="#3a2019" />
-                    <g stroke="#c8b79a" stroke-opacity="0.14" stroke-width="1.5">
-                      <path d="M0 0.75H64M0 13.75H64M0 25.5H64" />
-                      <path d="M0 0V13M32 13V26" />
-                    </g>
-                  </pattern>
-                  <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#ffd79a" />
-                    <stop offset="0.55" stop-color="#e8a555" />
-                    <stop offset="1" stop-color="#6a3418" />
-                  </linearGradient>
-                  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#2a2320" />
-                    <stop offset="1" stop-color="#100e0d" />
-                  </linearGradient>
-                  <radialGradient id="lampglow" cx="0.5" cy="0.5" r="0.5">
-                    <stop offset="0" stop-color="#ffc46b" stop-opacity="0.85" />
-                    <stop offset="1" stop-color="#ffc46b" stop-opacity="0" />
-                  </radialGradient>
-                </defs>
-
-                <rect width="960" height="560" fill="#0d0c0b" />
-                <rect x="360" y="120" width="240" height="350" fill="url(#lit)" opacity="0.55" />
-
-                <path d="M0 0 L360 120 L360 470 L0 560 Z" fill="url(#brick)" />
-                <path d="M960 0 L600 120 L600 470 L960 560 Z" fill="url(#brick)" opacity="0.86" />
-
-                <path d="M0 0 L360 120" stroke="#e6dcc8" stroke-opacity="0.45" stroke-width="7" />
-                <path d="M960 0 L600 120" stroke="#e6dcc8" stroke-opacity="0.32" stroke-width="7" />
-
-                <rect x="424" y="286" width="112" height="184" fill="#ffd9a4" opacity="0.92" />
-                <rect x="424" y="286" width="112" height="184" fill="none" stroke="#8a4a22" stroke-width="3" opacity="0.6" />
-
-                <path d="M360 470 L600 470 L960 560 L0 560 Z" fill="url(#floor)" />
-                <path d="M480 480 L480 560" stroke="#ffc46b" stroke-opacity="0.35" stroke-width="10" stroke-linecap="round" />
-                <path d="M240 520 L720 520M160 545 L800 545" stroke="#e6dcc8" stroke-opacity="0.07" stroke-width="2" />
-
-                <g stroke="#0b0b0c" stroke-width="7" stroke-linecap="round" opacity="0.9">
-                  <path d="M302 250 L302 400M328 250 L328 400M354 250 L354 400" />
-                  <path d="M296 244 L360 244M296 404 L360 404" />
-                </g>
-
-                <g>
-                  <circle cx="664" cy="176" r="90" fill="url(#lampglow)" />
-                  <path d="M648 152 L680 152 L674 176 L654 176 Z" fill="#1a1614" stroke="#e6dcc8" stroke-opacity="0.55" stroke-width="2" />
-                  <path d="M664 152 L664 128" stroke="#e6dcc8" stroke-opacity="0.45" stroke-width="2" />
-                </g>
-
-                <path d="M600 120 L600 470" stroke="#e6dcc8" stroke-opacity="0.18" stroke-width="2" />
-              </svg>
-
-              <button class="hot" style="--x: 17%; --y: 13%" data-hot="coping" aria-label="Coping stones">
-                <span aria-hidden="true">1</span>
-              </button>
-              <button class="hot" style="--x: 80%; --y: 11%" data-hot="gable" aria-label="Gable end">
-                <span aria-hidden="true">2</span>
-              </button>
-              <button class="hot" style="--x: 62%; --y: 50%" data-hot="dogleg" aria-label="Dog-leg">
-                <span aria-hidden="true">3</span>
-              </button>
-              <button class="hot" style="--x: 33%; --y: 56%" data-hot="gate" aria-label="Snicket gate">
-                <span aria-hidden="true">4</span>
-              </button>
-              <button class="hot" style="--x: 69%; --y: 31%" data-hot="lamp" aria-label="Lamp bracket">
-                <span aria-hidden="true">5</span>
-              </button>
-              <button class="hot" style="--x: 50%; --y: 89%" data-hot="gully" aria-label="Gully">
-                <span aria-hidden="true">6</span>
-              </button>
-            </div>
-
-            <div class="anat__readout" data-hot-readout aria-live="polite">
-              <p class="anat__num" data-hot-num>01</p>
-              <h3 data-hot-title>Coping stones</h3>
-              <p data-hot-body>
-                The rounded caps on top of the wall. Without them the weather gets
-                into the brick; with them, the wall becomes a bench for cats.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- dusk -->
-      <section class="dusk" id="dusk" data-lantern>
-        <div class="dusk__scene" aria-hidden="true">
-          <div class="dusk__walls"></div>
-          <div class="dusk__slip"></div>
-        </div>
-        <div class="dusk__glow" aria-hidden="true"></div>
-        <div class="shell dusk__copy">
-          <p class="label">03 — At dusk</p>
-          <h2>Some things only turn up<br />when you go in.</h2>
-          <p class="dusk__hint">
-            Take the lamp with you — move your cursor across this stretch of wall.
+          <p class="cta__actions">
+            <a class="btn" href="https://github.com/RipA1m/ginnel" target="_blank" rel="noreferrer noopener">
+              Follow the build <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn--ghost" href="#top">Back to the switch</a>
           </p>
-        </div>
-      </section>
-
-      <!-- notes -->
-      <section class="section section--paper" id="notes">
-        <div class="shell">
-          <div class="section__head">
-            <p class="label">04 — Field notes</p>
-            <h2>Three things worth knowing</h2>
-          </div>
-
-          <div class="notes">
-            <article class="note" data-reveal>
-              <p class="note__num">01</p>
-              <h3>The twelve-foot rule</h3>
-              <p>
-                In Hull they count the width. A <em>tenfoot</em> is ten feet across —
-                just enough to squeeze a car down, which is why the council left it
-                that wide in the first place. Narrower again and it becomes an
-                <em>eightfoot</em>, and then it’s only good for bins, bikes and
-                children running late for school.
-              </p>
-            </article>
-
-            <article class="note" data-reveal>
-              <p class="note__num">02</p>
-              <h3>Why the dog-leg survives</h3>
-              <p>
-                A bend in a passage breaks the sightline, so you can’t see from one
-                street to the other. That single detail kept ginnels useful for four
-                hundred years: for privacy, for shelter from the wind, and for getting
-                out of the rain without going home.
-              </p>
-            </article>
-
-            <article class="note" data-reveal>
-              <p class="note__num">03</p>
-              <h3>York has a hundred of them</h3>
-              <p>
-                The <em>snickelways</em> of York — the city’s medieval footpaths
-                between buildings — are still public rights of way. Some are wide
-                enough for two people. Most are not. None of them were designed as
-                shortcuts; they are simply what is left over when buildings crowd in.
-              </p>
-            </article>
-          </div>
         </div>
       </section>
     </main>
