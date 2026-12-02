@@ -2,7 +2,6 @@
 
 :root {
   --night: #0b0b0c;
-  --night-2: #12100e;
   --paper: #f3ede1;
   --ink: #16130f;
   --stone: #e6dcc8;
@@ -88,8 +87,9 @@ code {
   color: var(--muted-paper);
 }
 
-.section--night .label {
-  color: rgba(255, 179, 71, 0.8);
+.section--night .label,
+.hero .label {
+  color: rgba(255, 179, 71, 0.92);
 }
 
 main [id],
@@ -465,10 +465,10 @@ section[id] {
 .conn__meta span {
   display: block;
   font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(230, 220, 200, 0.5);
+  color: rgba(230, 220, 200, 0.68);
 }
 
 .conn__meta strong {
@@ -573,9 +573,9 @@ section[id] {
 .conn__note {
   margin-top: 12px;
   font-family: var(--mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
-  color: rgba(230, 220, 200, 0.42);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: rgba(230, 220, 200, 0.7);
 }
 
 /* ---------------- tape ---------------- */
@@ -804,10 +804,10 @@ section[id] {
 
 .net__facts dt {
   font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(230, 220, 200, 0.5);
+  color: rgba(230, 220, 200, 0.68);
 }
 
 .net__facts dd {
@@ -817,8 +817,8 @@ section[id] {
 
 .net__hint {
   margin-top: 18px;
-  font-size: 0.8rem;
-  color: rgba(230, 220, 200, 0.45);
+  font-size: 0.82rem;
+  color: rgba(230, 220, 200, 0.68);
 }
 
 /* ---------------- cards ---------------- */
@@ -879,7 +879,7 @@ section[id] {
   color: var(--stone);
 }
 
-.modes__tab[aria-selected='true'] {
+.modes__tab[aria-pressed='true'] {
   background: rgba(255, 179, 71, 0.12);
   color: var(--lamp);
   box-shadow: inset 0 -2px 0 var(--lamp);
@@ -900,6 +900,13 @@ section[id] {
 }
 
 /* ---------------- faq ---------------- */
+
+.section__foot {
+  margin-top: 30px;
+  max-width: 62ch;
+  font-size: 0.92rem;
+  color: var(--muted-paper);
+}
 
 .faq {
   border-top: 1px solid var(--line-paper);
