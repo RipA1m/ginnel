@@ -1,19 +1,22 @@
 import './style.css'
+import './features.js'
 
 /* ------------------------------------------------------------------ *
  * Data
  * ------------------------------------------------------------------ */
 
 const SERVERS = [
-  { id: 'auto', name: 'Automatic', region: 'Nearest healthy node', code: 'AUTO', ms: null },
-  { id: 'lon', name: 'London', region: 'United Kingdom', code: 'LON', ms: 12 },
-  { id: 'ams', name: 'Amsterdam', region: 'Netherlands', code: 'AMS', ms: 18 },
-  { id: 'fra', name: 'Frankfurt', region: 'Germany', code: 'FRA', ms: 21 },
-  { id: 'zrh', name: 'Zurich', region: 'Switzerland', code: 'ZRH', ms: 24 },
-  { id: 'sto', name: 'Stockholm', region: 'Sweden', code: 'STO', ms: 29 },
-  { id: 'lis', name: 'Lisbon', region: 'Portugal', code: 'LIS', ms: 31 },
-  { id: 'nyc', name: 'New York', region: 'United States', code: 'NYC', ms: 76 },
-  { id: 'sin', name: 'Singapore', region: 'Singapore', code: 'SIN', ms: 148 },
+  { id: 'auto', name: 'Automatic', region: 'Nearest healthy node', code: 'AUTO', ms: null, ip: 'Assigned on connect', tz: 'Nearest match', host: 'Nearest healthy node' },
+  { id: 'syd', name: 'Sydney', region: 'Australia', code: 'SYD', ms: 9, ip: '203.0.113.68', tz: 'Australia/Sydney', host: 'Oracle Cloud · Sydney', provider: 'Oracle Cloud' },
+  { id: 'mel', name: 'Melbourne', region: 'Australia', code: 'MEL', ms: 14, ip: '203.0.113.69', tz: 'Australia/Melbourne', host: 'Oracle Cloud · Melbourne', provider: 'Oracle Cloud' },
+  { id: 'lon', name: 'London', region: 'United Kingdom', code: 'LON', ms: 12, ip: '203.0.113.71', tz: 'Europe/London', host: 'Ginnel edge · London' },
+  { id: 'ams', name: 'Amsterdam', region: 'Netherlands', code: 'AMS', ms: 18, ip: '203.0.113.72', tz: 'Europe/Amsterdam', host: 'Ginnel edge · Amsterdam' },
+  { id: 'fra', name: 'Frankfurt', region: 'Germany', code: 'FRA', ms: 21, ip: '203.0.113.73', tz: 'Europe/Berlin', host: 'Ginnel edge · Frankfurt' },
+  { id: 'zrh', name: 'Zurich', region: 'Switzerland', code: 'ZRH', ms: 24, ip: '203.0.113.74', tz: 'Europe/Zurich', host: 'Ginnel edge · Zurich' },
+  { id: 'sto', name: 'Stockholm', region: 'Sweden', code: 'STO', ms: 29, ip: '203.0.113.75', tz: 'Europe/Stockholm', host: 'Ginnel edge · Stockholm' },
+  { id: 'lis', name: 'Lisbon', region: 'Portugal', code: 'LIS', ms: 31, ip: '203.0.113.76', tz: 'Europe/Lisbon', host: 'Ginnel edge · Lisbon' },
+  { id: 'nyc', name: 'New York', region: 'United States', code: 'NYC', ms: 76, ip: '203.0.113.77', tz: 'America/New_York', host: 'Ginnel edge · New York' },
+  { id: 'sin', name: 'Singapore', region: 'Singapore', code: 'SIN', ms: 148, ip: '203.0.113.78', tz: 'Asia/Singapore', host: 'Ginnel edge · Singapore' },
 ]
 
 const MODES = {
@@ -51,15 +54,17 @@ if (conn) {
   const netCity = document.querySelector('[data-net-city]')
   const netRegion = document.querySelector('[data-net-region]')
   const netMode = document.querySelector('[data-net-mode]')
+  const netNode = document.querySelector('[data-net-node]')
   const netStatus = document.querySelector('[data-net-status]')
   const netExit = document.querySelector('[data-net-exit]')
 
-  let selected = SERVERS.find((server) => server.id === 'ams') ?? SERVERS[0]
+  let selected = SERVERS.find((server) => server.id === 'syd') ?? SERVERS[0]
   let mode = 'automatic'
   let status = 'off'
   let startedAt = 0
   let ticker = 0
   let pending = 0
+  let lastSignal = ''
 
   const clock = (ms) => {
     const total = Math.max(0, Math.floor(ms / 1000))
@@ -90,9 +95,19 @@ if (conn) {
 
     if (netCity) netCity.textContent = selected.name
     if (netRegion) netRegion.textContent = selected.ms ? `${selected.region} · ${selected.ms} ms` : selected.region
+    if (netNode) netNode.textContent = selected.host
     if (netMode) netMode.textContent = MODES[mode].title
     if (netStatus) netStatus.textContent = connected ? 'Connected' : busy ? 'Connecting…' : 'Ready to connect'
     if (netExit) netExit.textContent = connected ? selected.name : '—'
+
+    // The spoofing card lives outside this panel; tell it what the exit is.
+    const signal = `${selected.id}|${mode}|${status}`
+    if (signal !== lastSignal) {
+      lastSignal = signal
+      window.dispatchEvent(
+        new CustomEvent('ginnel:server', { detail: { ...selected, mode: MODES[mode].title } }),
+      )
+    }
   }
 
   function startTicker() {
@@ -136,8 +151,9 @@ if (conn) {
       item.type = 'button'
       item.className = 'server'
       item.setAttribute('aria-pressed', String(server.id === selected.id))
+      const badge = server.provider ? `<span class="server__badge">${server.provider}</span>` : ''
       item.innerHTML = `
-        <span class="server__name">${server.name}</span>
+        <span class="server__name">${server.name}${badge}</span>
         <span class="server__region">${server.region}</span>
         <span class="server__ms">${server.ms ? server.ms + ' ms' : 'auto'}</span>
       `
@@ -248,6 +264,7 @@ function setNav(open) {
   if (!nav || !navToggle) return
   nav.classList.toggle('is-open', open)
   navToggle.setAttribute('aria-expanded', String(open))
+  if (!open) window.dispatchEvent(new Event('ginnel:close-menus'))
 }
 
 navToggle?.addEventListener('click', () => {
