@@ -1,9 +1,5 @@
 import './style.css'
 
-// Tells the inline guard in index.html that the module actually ran, so the
-// scroll-reveal content is never left hidden by a failed script.
-window.__ginnelReady = true
-
 /* ------------------------------------------------------------------ *
  * Data
  * ------------------------------------------------------------------ */
@@ -84,7 +80,10 @@ if (conn) {
     if (timerEl) timerEl.textContent = connected ? clock(Date.now() - startedAt) : '—'
     if (button) {
       button.textContent = connected ? 'Disconnect' : busy ? 'Connecting…' : 'Connect'
-      button.disabled = busy
+      // Keep the button focusable while the tunnel is coming up: disabling it
+      // would drop keyboard focus to the document body mid-interaction.
+      button.setAttribute('aria-busy', String(busy))
+      button.setAttribute('aria-disabled', String(busy))
     }
     if (routeArt) routeArt.classList.toggle('is-live', connected)
     if (routeLabel) routeLabel.textContent = selected.code
@@ -123,8 +122,9 @@ if (conn) {
   }
 
   button?.addEventListener('click', () => {
+    if (status === 'connecting') return
     if (status === 'on') disconnect()
-    else if (status === 'off') connect()
+    else connect()
   })
 
   /* server list */
@@ -287,3 +287,7 @@ if (calm.matches || !('IntersectionObserver' in window)) {
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') setNav(false)
 })
+
+// Tells the inline guard in index.html that the module ran to completion, so
+// the scroll-reveal content is never left hidden by a failed script.
+window.__ginnelReady = true
