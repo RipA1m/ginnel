@@ -9,14 +9,14 @@ const SERVERS = [
   { id: 'auto', name: 'Automatic', region: 'Nearest healthy node', code: 'AUTO', ms: null, ip: 'Assigned on connect', host: 'Nearest healthy node' },
   { id: 'syd', name: 'Sydney', region: 'Australia', code: 'SYD', ms: 9, ip: '203.0.113.68', host: 'Oracle Cloud · Sydney', provider: 'Oracle Cloud' },
   { id: 'mel', name: 'Melbourne', region: 'Australia', code: 'MEL', ms: 14, ip: '203.0.113.69', host: 'Oracle Cloud · Melbourne', provider: 'Oracle Cloud' },
-  { id: 'sin', name: 'Singapore', region: 'Singapore', code: 'SIN', ms: 92, ip: '203.0.113.78', host: 'Ginnel edge · Singapore' },
-  { id: 'nyc', name: 'New York', region: 'United States', code: 'NYC', ms: 210, ip: '203.0.113.77', host: 'Ginnel edge · New York' },
-  { id: 'lon', name: 'London', region: 'United Kingdom', code: 'LON', ms: 245, ip: '203.0.113.71', host: 'Ginnel edge · London' },
-  { id: 'ams', name: 'Amsterdam', region: 'Netherlands', code: 'AMS', ms: 250, ip: '203.0.113.72', host: 'Ginnel edge · Amsterdam' },
-  { id: 'fra', name: 'Frankfurt', region: 'Germany', code: 'FRA', ms: 255, ip: '203.0.113.73', host: 'Ginnel edge · Frankfurt' },
-  { id: 'zrh', name: 'Zurich', region: 'Switzerland', code: 'ZRH', ms: 260, ip: '203.0.113.74', host: 'Ginnel edge · Zurich' },
-  { id: 'sto', name: 'Stockholm', region: 'Sweden', code: 'STO', ms: 270, ip: '203.0.113.75', host: 'Ginnel edge · Stockholm' },
-  { id: 'lis', name: 'Lisbon', region: 'Portugal', code: 'LIS', ms: 280, ip: '203.0.113.76', host: 'Ginnel edge · Lisbon' },
+  { id: 'sin', name: 'Singapore', region: 'Singapore', code: 'SIN', ms: 92, ip: '203.0.113.78', host: 'Ginnel edge · Singapore', soon: true },
+  { id: 'nyc', name: 'New York', region: 'United States', code: 'NYC', ms: 210, ip: '203.0.113.77', host: 'Ginnel edge · New York', soon: true },
+  { id: 'lon', name: 'London', region: 'United Kingdom', code: 'LON', ms: 245, ip: '203.0.113.71', host: 'Ginnel edge · London', soon: true },
+  { id: 'ams', name: 'Amsterdam', region: 'Netherlands', code: 'AMS', ms: 250, ip: '203.0.113.72', host: 'Ginnel edge · Amsterdam', soon: true },
+  { id: 'fra', name: 'Frankfurt', region: 'Germany', code: 'FRA', ms: 255, ip: '203.0.113.73', host: 'Ginnel edge · Frankfurt', soon: true },
+  { id: 'zrh', name: 'Zurich', region: 'Switzerland', code: 'ZRH', ms: 260, ip: '203.0.113.74', host: 'Ginnel edge · Zurich', soon: true },
+  { id: 'sto', name: 'Stockholm', region: 'Sweden', code: 'STO', ms: 270, ip: '203.0.113.75', host: 'Ginnel edge · Stockholm', soon: true },
+  { id: 'lis', name: 'Lisbon', region: 'Portugal', code: 'LIS', ms: 280, ip: '203.0.113.76', host: 'Ginnel edge · Lisbon', soon: true },
 ]
 
 const MODES = {
@@ -149,15 +149,19 @@ if (conn) {
     const buttons = SERVERS.map((server) => {
       const item = document.createElement('button')
       item.type = 'button'
-      item.className = 'server'
+      item.className = `server${server.soon ? ' is-soon' : ''}`
+      item.disabled = Boolean(server.soon)
       item.setAttribute('aria-pressed', String(server.id === selected.id))
       const badge = server.provider ? `<span class="server__badge">${server.provider}</span>` : ''
       item.innerHTML = `
         <span class="server__name">${server.name}${badge}</span>
         <span class="server__region">${server.region}</span>
-        <span class="server__ms">${server.ms ? server.ms + ' ms' : 'auto'}</span>
+        <span class="server__ms${server.soon ? ' server__soon' : ''}">${
+          server.soon ? 'Coming soon' : server.ms ? server.ms + ' ms' : 'auto'
+        }</span>
       `
       item.addEventListener('click', () => {
+        if (server.soon) return
         selected = server
         buttons.forEach((other, index) => {
           other.setAttribute('aria-pressed', String(SERVERS[index].id === server.id))
