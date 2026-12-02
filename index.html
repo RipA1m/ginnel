@@ -17,7 +17,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Ginnel is a VPN with one switch and a server you choose — a private way through the open internet."
+      content="Ginnel is a VPN with one switch, a server you choose, Australian exits on Oracle Cloud, and a threat shield for what comes back."
     />
     <meta name="theme-color" content="#0b0b0c" />
     <meta property="og:type" content="website" />
@@ -25,14 +25,14 @@
     <meta property="og:title" content="Ginnel — a private way through" />
     <meta
       property="og:description"
-      content="A VPN with one switch and a server you choose. Early build: the panel on this page is an interface preview."
+      content="A VPN with one switch, Australian exits on Oracle Cloud, and a threat shield. Early build: the panel on this page is an interface preview."
     />
     <meta property="og:url" content="https://ripa1m.github.io/ginnel/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Ginnel — a private way through" />
     <meta
       name="twitter:description"
-      content="A VPN with one switch and a server you choose. Early build: the panel on this page is an interface preview."
+      content="A VPN with one switch, Australian exits on Oracle Cloud, and a threat shield. Early build: the panel on this page is an interface preview."
     />
     <link
       rel="icon"
@@ -58,11 +58,18 @@
         <nav class="nav" id="nav" data-nav>
           <a href="#how">How it works</a>
           <a href="#network">Network</a>
+          <a href="#protection">Protection</a>
           <a href="#privacy">Privacy</a>
           <a href="#questions">Questions</a>
-          <a class="nav__gh" href="https://github.com/RipA1m/ginnel" target="_blank" rel="noreferrer noopener">
-            Source <span aria-hidden="true">↗</span>
-          </a>
+          <div class="dl" data-dl>
+            <button class="dl__btn" type="button" data-dl-btn aria-expanded="false" aria-controls="dl-menu">
+              Download
+              <span class="dl__chev" aria-hidden="true"></span>
+            </button>
+            <div class="dl__menu" id="dl-menu" data-dl-menu hidden>
+              <p class="dl__status">Loading releases…</p>
+            </div>
+          </div>
         </nav>
       </div>
     </header>
@@ -94,13 +101,13 @@
             <div class="conn__top">
               <span class="conn__dot" data-conn-dot aria-hidden="true"></span>
               <span class="conn__state" data-conn-state aria-live="polite">Not connected</span>
-              <span class="conn__place" data-conn-place>Automatic</span>
+              <span class="conn__place" data-conn-place>Australia</span>
             </div>
 
             <div class="conn__meta">
               <div>
                 <span>Server</span>
-                <strong data-conn-server>Amsterdam</strong>
+                <strong data-conn-server>Sydney</strong>
               </div>
               <div>
                 <span>Route mode</span>
@@ -119,7 +126,7 @@
                 <circle class="route-art__node" cx="28" cy="60" r="5" />
                 <circle class="route-art__node route-art__node--end" cx="312" cy="26" r="5" />
                 <text x="28" y="80" text-anchor="middle">you</text>
-                <text x="312" y="14" text-anchor="middle" data-route-label>AMS</text>
+                <text x="312" y="14" text-anchor="middle" data-route-label>SYD</text>
               </svg>
             </div>
 
@@ -140,8 +147,9 @@
         <div class="tape__track">
           <span>Amsterdam</span><span>Zurich</span><span>Lisbon</span><span>London</span
           ><span>Frankfurt</span><span>Stockholm</span><span>New York</span><span>Singapore</span>
-          <span>Amsterdam</span><span>Zurich</span><span>Lisbon</span><span>London</span
-          ><span>Frankfurt</span><span>Stockholm</span><span>New York</span><span>Singapore</span>
+          <span>Sydney</span><span>Melbourne</span><span>Amsterdam</span><span>Zurich</span
+          ><span>Lisbon</span><span>London</span><span>Frankfurt</span><span>Stockholm</span
+          ><span>New York</span><span>Singapore</span><span>Sydney</span><span>Melbourne</span>
         </div>
       </div>
 
@@ -193,8 +201,8 @@
             <p class="label">02 — Network</p>
             <h2>Choose where you come out</h2>
             <p class="section__lede">
-              The list below drives the switch above. Pick a city and watch the route
-              redraw.
+              The list below drives the switch above. Sydney and Melbourne run on
+              Oracle Cloud in Australia; pick any city and watch the route redraw.
             </p>
           </div>
 
@@ -203,9 +211,10 @@
 
             <div class="net__readout" data-net-readout aria-live="polite">
               <p class="net__kicker">Selected route</p>
-              <p class="net__city" data-net-city>Amsterdam</p>
-              <p class="net__region" data-net-region>Netherlands · 18 ms</p>
+              <p class="net__city" data-net-city>Sydney</p>
+              <p class="net__region" data-net-region>Australia · 9 ms</p>
               <dl class="net__facts">
+                <div><dt>Node</dt><dd data-net-node>Oracle Cloud · Sydney</dd></div>
                 <div><dt>Mode</dt><dd data-net-mode>Automatic</dd></div>
                 <div><dt>Status</dt><dd data-net-status>Ready to connect</dd></div>
                 <div><dt>Exit</dt><dd data-net-exit>—</dd></div>
@@ -218,11 +227,79 @@
         </div>
       </section>
 
+      <!-- protection -->
+      <section class="section section--paper" id="protection">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label">03 — Spoofing &amp; antivirus</p>
+            <h2>Come out as someone else. Bring a shield.</h2>
+            <p class="section__lede">
+              The oldest trick a VPN has is still the best one: the internet answers the
+              address of the exit you chose, not the one your provider gave you. Ginnel
+              also filters what comes back through it.
+            </p>
+          </div>
+
+          <div class="protect">
+            <article class="spoof" data-spoof>
+              <div class="protect__head">
+                <p class="protect__kicker">What a site sees</p>
+                <button class="switch" type="button" data-spoof-toggle aria-pressed="true">
+                  <span class="switch__track" aria-hidden="true"><span class="switch__dot"></span></span>
+                  <span data-spoof-label>Spoofing on</span>
+                </button>
+              </div>
+
+              <dl class="spoof__facts">
+                <div><dt>IP address</dt><dd data-spoof-ip>203.0.113.68</dd></div>
+                <div><dt>Location</dt><dd data-spoof-place>Sydney, Australia</dd></div>
+                <div><dt>Time zone</dt><dd data-spoof-tz>Australia/Sydney</dd></div>
+                <div><dt>Host</dt><dd data-spoof-host>Oracle Cloud · Sydney</dd></div>
+              </dl>
+
+              <p class="protect__note">
+                Illustrative addresses. Pick a city in the network list and this card
+                follows it.
+              </p>
+            </article>
+
+            <article class="shield" data-shield>
+              <div class="protect__head">
+                <p class="protect__kicker">Threat shield</p>
+                <button class="switch" type="button" data-shield-toggle aria-pressed="true">
+                  <span class="switch__track" aria-hidden="true"><span class="switch__dot"></span></span>
+                  <span data-shield-label>Filtering</span>
+                </button>
+              </div>
+
+              <h3>Antivirus that sits at the doorway</h3>
+              <p>
+                Known malware and phishing domains are dropped at the DNS layer, so the
+                connection never opens. Trackers and ads take the same route into the
+                bin — and none of those lookups are kept.
+              </p>
+
+              <ul class="shield__list">
+                <li><span>Malware hosts</span><strong data-shield-state>Blocked</strong></li>
+                <li><span>Phishing pages</span><strong data-shield-state>Blocked</strong></li>
+                <li><span>Trackers &amp; ads</span><strong data-shield-state>Blocked</strong></li>
+                <li><span>Your DNS queries</span><strong class="shield__kept">Not logged</strong></li>
+              </ul>
+
+              <p class="protect__note">
+                Domain-level filtering, not a file scanner. The states above are the
+                interface preview.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- privacy -->
       <section class="section section--paper" id="privacy">
         <div class="shell">
           <div class="section__head">
-            <p class="label">03 — Privacy</p>
+            <p class="label">04 — Privacy</p>
             <h2>What the narrow path is for</h2>
             <p class="section__lede">
               A ginnel is a way past the front door. The product follows the same idea:
@@ -266,7 +343,7 @@
       <section class="section section--night" id="modes">
         <div class="shell">
           <div class="section__head">
-            <p class="label">04 — Route modes</p>
+            <p class="label">05 — Route modes</p>
             <h2>Same tunnel, three temperaments</h2>
           </div>
 
@@ -298,7 +375,7 @@
       <section class="section section--paper" id="questions">
         <div class="shell">
           <div class="section__head">
-            <p class="label">05 — Questions</p>
+            <p class="label">06 — Questions</p>
             <h2>The things worth asking</h2>
           </div>
 
@@ -325,8 +402,8 @@
               <div class="faq__a" hidden>
                 <p>
                   No. Pressing Connect runs the interface, not a tunnel — there is no
-                  client behind it yet, and the page makes no network requests of its
-                  own.
+                  client behind it yet. The page only talks to GitHub when you open the
+                  download menu.
                 </p>
               </div>
             </div>
@@ -358,6 +435,20 @@
                 </p>
               </div>
             </div>
+
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false">
+                Where do the Australian servers live?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq__a" hidden>
+                <p>
+                  Sydney and Melbourne, both on Oracle Cloud. They sit in the network
+                  list like any other exit, and choosing one changes the route, the
+                  readout and the spoofing card.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -373,16 +464,22 @@
               rebuilds and republishes it.
             </p>
             <p class="cta__lede">
-              There is no download yet: the client is the next thing to land, and this
-              page is the preview.
+              Downloads come from GitHub Releases. Open the menu and it lists the
+              latest build the moment one is tagged.
             </p>
           </div>
-          <p class="cta__actions">
-            <a class="btn" href="https://github.com/RipA1m/ginnel" target="_blank" rel="noreferrer noopener">
-              Follow the build <span aria-hidden="true">↗</span>
-            </a>
+          <div class="cta__actions">
+            <div class="dl dl--cta" data-dl>
+              <button class="btn dl__btn" type="button" data-dl-btn aria-expanded="false" aria-controls="dl-menu-cta">
+                Download
+                <span class="dl__chev" aria-hidden="true"></span>
+              </button>
+              <div class="dl__menu" id="dl-menu-cta" data-dl-menu hidden>
+                <p class="dl__status">Loading releases…</p>
+              </div>
+            </div>
             <a class="btn btn--ghost" href="#top">Back to the switch</a>
-          </p>
+          </div>
         </div>
       </section>
     </main>
@@ -396,6 +493,7 @@
         </p>
         <p class="foot__links">
           <a href="https://github.com/RipA1m/ginnel" target="_blank" rel="noreferrer noopener">Source on GitHub</a>
+          <a href="https://github.com/RipA1m/ginnel/releases" target="_blank" rel="noreferrer noopener">Releases</a>
           <a href="#top">Back to the top</a>
         </p>
       </div>
