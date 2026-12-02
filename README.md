@@ -61,11 +61,16 @@ pinned in the workflow, Vite is pinned exactly in `package.json`, and
 
 ## Where things live
 
-- `index.html` — hero and connection panel, how it works, network list, privacy
-  cards, route modes, FAQ, call to action.
+- `index.html` — hero and connection panel, how it works, network list,
+  spoofing and threat-shield cards, privacy cards, route modes, FAQ, call to
+  action and the header download menu.
 - `src/style.css` — the whole look: night palette, the brick alley, the
   connection panel, responsive rules.
 - `src/main.js` — `SERVERS` and `MODES` data plus the connection state machine,
   server picker, route-mode tabs, FAQ accordion, hero parallax and menu.
+- `src/features.js` — spoofing and shield toggles, plus the GitHub Releases
+  download menu (the header and call-to-action menus share it).
+- `src/features.css` — styles for the download menu, Oracle Cloud badges and
+  the two protection cards.
 - `.github/workflows/deploy.yml` — build, publish and live check.
 - `worker/index.js` + `deploy.json` — the Freebuff Sites asset worker.

@@ -6,17 +6,17 @@ import './features.js'
  * ------------------------------------------------------------------ */
 
 const SERVERS = [
-  { id: 'auto', name: 'Automatic', region: 'Nearest healthy node', code: 'AUTO', ms: null, ip: 'Assigned on connect', tz: 'Nearest match', host: 'Nearest healthy node' },
-  { id: 'syd', name: 'Sydney', region: 'Australia', code: 'SYD', ms: 9, ip: '203.0.113.68', tz: 'Australia/Sydney', host: 'Oracle Cloud · Sydney', provider: 'Oracle Cloud' },
-  { id: 'mel', name: 'Melbourne', region: 'Australia', code: 'MEL', ms: 14, ip: '203.0.113.69', tz: 'Australia/Melbourne', host: 'Oracle Cloud · Melbourne', provider: 'Oracle Cloud' },
-  { id: 'sin', name: 'Singapore', region: 'Singapore', code: 'SIN', ms: 92, ip: '203.0.113.78', tz: 'Asia/Singapore', host: 'Ginnel edge · Singapore' },
-  { id: 'nyc', name: 'New York', region: 'United States', code: 'NYC', ms: 210, ip: '203.0.113.77', tz: 'America/New_York', host: 'Ginnel edge · New York' },
-  { id: 'lon', name: 'London', region: 'United Kingdom', code: 'LON', ms: 245, ip: '203.0.113.71', tz: 'Europe/London', host: 'Ginnel edge · London' },
-  { id: 'ams', name: 'Amsterdam', region: 'Netherlands', code: 'AMS', ms: 250, ip: '203.0.113.72', tz: 'Europe/Amsterdam', host: 'Ginnel edge · Amsterdam' },
-  { id: 'fra', name: 'Frankfurt', region: 'Germany', code: 'FRA', ms: 255, ip: '203.0.113.73', tz: 'Europe/Berlin', host: 'Ginnel edge · Frankfurt' },
-  { id: 'zrh', name: 'Zurich', region: 'Switzerland', code: 'ZRH', ms: 260, ip: '203.0.113.74', tz: 'Europe/Zurich', host: 'Ginnel edge · Zurich' },
-  { id: 'sto', name: 'Stockholm', region: 'Sweden', code: 'STO', ms: 270, ip: '203.0.113.75', tz: 'Europe/Stockholm', host: 'Ginnel edge · Stockholm' },
-  { id: 'lis', name: 'Lisbon', region: 'Portugal', code: 'LIS', ms: 280, ip: '203.0.113.76', tz: 'Europe/Lisbon', host: 'Ginnel edge · Lisbon' },
+  { id: 'auto', name: 'Automatic', region: 'Nearest healthy node', code: 'AUTO', ms: null, ip: 'Assigned on connect', host: 'Nearest healthy node' },
+  { id: 'syd', name: 'Sydney', region: 'Australia', code: 'SYD', ms: 9, ip: '203.0.113.68', host: 'Oracle Cloud · Sydney', provider: 'Oracle Cloud' },
+  { id: 'mel', name: 'Melbourne', region: 'Australia', code: 'MEL', ms: 14, ip: '203.0.113.69', host: 'Oracle Cloud · Melbourne', provider: 'Oracle Cloud' },
+  { id: 'sin', name: 'Singapore', region: 'Singapore', code: 'SIN', ms: 92, ip: '203.0.113.78', host: 'Ginnel edge · Singapore' },
+  { id: 'nyc', name: 'New York', region: 'United States', code: 'NYC', ms: 210, ip: '203.0.113.77', host: 'Ginnel edge · New York' },
+  { id: 'lon', name: 'London', region: 'United Kingdom', code: 'LON', ms: 245, ip: '203.0.113.71', host: 'Ginnel edge · London' },
+  { id: 'ams', name: 'Amsterdam', region: 'Netherlands', code: 'AMS', ms: 250, ip: '203.0.113.72', host: 'Ginnel edge · Amsterdam' },
+  { id: 'fra', name: 'Frankfurt', region: 'Germany', code: 'FRA', ms: 255, ip: '203.0.113.73', host: 'Ginnel edge · Frankfurt' },
+  { id: 'zrh', name: 'Zurich', region: 'Switzerland', code: 'ZRH', ms: 260, ip: '203.0.113.74', host: 'Ginnel edge · Zurich' },
+  { id: 'sto', name: 'Stockholm', region: 'Sweden', code: 'STO', ms: 270, ip: '203.0.113.75', host: 'Ginnel edge · Stockholm' },
+  { id: 'lis', name: 'Lisbon', region: 'Portugal', code: 'LIS', ms: 280, ip: '203.0.113.76', host: 'Ginnel edge · Lisbon' },
 ]
 
 const MODES = {
