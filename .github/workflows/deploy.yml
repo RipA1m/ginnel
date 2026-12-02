@@ -27,7 +27,7 @@ jobs:
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.2
 
       - name: Install dependencies
         run: bun install
@@ -53,3 +53,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # A green run must mean the page is actually being served.
+      - name: Check the live page
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            if curl -sf https://ripa1m.github.io/ginnel/ | grep -q 'Ginnel — a private way through'; then
+              echo "live page OK (attempt $attempt)"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "live page did not serve the expected title" >&2
+          exit 1

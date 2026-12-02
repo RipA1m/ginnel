@@ -1,10 +1,15 @@
 # Ginnel
 
-A field guide to the narrow ways between buildings — one page, hand-written HTML,
-CSS and JavaScript. No framework, no accounts, no database.
+A VPN landing page — one page, hand-written HTML, CSS and JavaScript. No
+framework, no accounts, no database.
 
 **Live (automatic, straight from this repo):** <https://ripa1m.github.io/ginnel/>
 **Mirror:** <https://ginnel-gk6u8s.freebuff.site>
+
+The connection panel is an interface preview: pressing Connect runs the state
+machine on the page and opens no tunnel. The network latencies and the FAQ are
+placeholder copy until the client exists — edit `SERVERS` in `src/main.js` and
+the questions in `index.html` when the real numbers land.
 
 ## How an edit goes live
 
@@ -13,24 +18,24 @@ CSS and JavaScript. No framework, no accounts, no database.
 1. Edit the files and check the result with `bun run dev`.
 2. Commit and push to `main`.
 3. `.github/workflows/deploy.yml` runs on GitHub Actions: it installs with Bun,
-   builds `dist/`, and publishes it to GitHub Pages. Usually live in about a
-   minute; progress is under the repo's **Actions** tab.
+   builds `dist/`, publishes it to GitHub Pages, then checks the live page for
+   its title. Usually live in about a minute; progress is under the repo's
+   **Actions** tab.
 4. Confirm the new words are actually served:
 
    ```sh
    curl -s https://ripa1m.github.io/ginnel/ | grep -c 'your new words'
    ```
 
-No manual build, upload or click is involved. If a run fails, the site keeps
-serving the last good deployment.
+No manual build, upload or click is involved. A failed build or a failed live
+check leaves the previous deployment serving.
 
 ### The Freebuff mirror
 
 <https://ginnel-gk6u8s.freebuff.site> serves the same source, but Freebuff Sites
 has no Git connection, CLI or deploy token, so it cannot watch this repo. That
 copy is updated from a Freebuff chat by asking the agent to publish Ginnel,
-which builds `dist/` and deploys `deploy.json`. Use it as a spare address, not
-as the maintenance path.
+which builds `dist/` and deploys `deploy.json`.
 
 ## Run it
 
@@ -39,8 +44,7 @@ bun install
 bun run dev
 ```
 
-Vite prints the local URL. The server binds to `0.0.0.0` so it also works inside
-a hosted preview.
+Vite prints the local URL; the server binds to `127.0.0.1`.
 
 ## Build
 
@@ -50,16 +54,17 @@ bun run preview   # serves the built output
 ```
 
 `vite.config.js` sets `base: './'`, so the same build works at a domain root
-(Freebuff) and under the `/ginnel/` path GitHub Pages uses.
+(Freebuff) and under the `/ginnel/` path GitHub Pages uses. The Bun version is
+pinned in the workflow and Vite is pinned exactly in `package.json`, so the
+auto-deploy cannot drift on its own.
 
 ## Where things live
 
-- `index.html` — all the copy and markup: hero, the twelve-names explorer, the
-  anatomy diagram, the dusk lamp section and the field notes.
-- `src/style.css` — the whole look: night palette, brick and cobble textures,
-  the perspective alley, responsive rules.
-- `src/main.js` — the interactions: regional-name tabs, anatomy hotspots, hero
-  parallax, the cursor lamp, menu and scroll reveals. The `PLACES` and
-  `FEATURES` objects at the top are the editable content.
-- `.github/workflows/deploy.yml` — the build-and-publish job for GitHub Pages.
+- `index.html` — hero and connection panel, how it works, network list, privacy
+  cards, route modes, FAQ, call to action.
+- `src/style.css` — the whole look: night palette, the brick alley, the
+  connection panel, responsive rules.
+- `src/main.js` — `SERVERS` and `MODES` data plus the connection state machine,
+  server picker, route-mode tabs, FAQ accordion, hero parallax and menu.
+- `.github/workflows/deploy.yml` — build, publish and live check.
 - `worker/index.js` + `deploy.json` — the Freebuff Sites asset worker.
