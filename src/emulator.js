@@ -280,7 +280,16 @@ if (app) {
   /* The phone reflows to the column. The larger frames are laid out at their
      design width and scaled down, so no panel gets squeezed into a short
      landscape window on a phone-sized screen. */
-  function fitDevice() {
+  function announceDevice() {
+    if (!deviceLive) return
+    const key = device.dataset.device
+    const message = deviceMini
+      ? `Shown on the ${key} preview, scaled down. Choose Phone to use the controls.`
+      : `Shown on the ${key} preview.`
+    if (deviceLive.textContent !== message) deviceLive.textContent = message
+  }
+
+  function fitDevice(announce = true) {
     if (!device || !deviceFit) return
     const phone = device.dataset.device === 'phone'
     device.classList.toggle('is-fitted', !phone)
@@ -296,9 +305,23 @@ if (app) {
 
     // A miniature computer is a picture, not a usable control surface. Keep its
     // app out of the tab order and say where the real controls are.
+    const wasMini = deviceMini
+    const hadFocus = app.contains(document.activeElement)
     deviceMini = !phone && scale < 0.75
     app.inert = deviceMini
     if (deviceNote) deviceNote.hidden = !deviceMini
+
+    if (wasMini !== deviceMini) {
+      // Setting inert can strand focus on a control that no longer works.
+      if (deviceMini && hadFocus) {
+        deviceButtons
+          .find((button) => button.getAttribute('aria-checked') === 'true')
+          ?.focus()
+      }
+      // Resizes take this path; a device switch passes announce=false and
+      // announces once after its own state is in place.
+      if (announce) announceDevice()
+    }
   }
 
   function showDevice(key, moveFocus = false, announce = true, animate = true) {
@@ -308,7 +331,7 @@ if (app) {
     if (device.dataset.device === key && animate) return
     device.dataset.device = key
     device.setAttribute('aria-label', `Ginnel app interface preview on a ${key}`)
-    fitDevice()
+    fitDevice(false)
 
     for (const button of deviceButtons) {
       const selected = button.dataset.deviceOption === key
@@ -326,11 +349,7 @@ if (app) {
       deviceTimer = window.setTimeout(() => device.classList.remove('is-switching'), 360)
     }
 
-    if (announce && deviceLive) {
-      deviceLive.textContent = deviceMini
-        ? `Shown on the ${key} preview, scaled down. Choose Phone to use the controls.`
-        : `Shown on the ${key} preview.`
-    }
+    if (announce) announceDevice()
   }
 
   for (const [index, button] of deviceButtons.entries()) {
