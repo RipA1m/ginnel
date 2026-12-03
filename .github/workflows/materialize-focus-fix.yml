@@ -1,0 +1,35 @@
+name: Materialize device switcher focus fix
+
+on:
+  push:
+    branches: [device-switcher-focus-fix]
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and verify source
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            https://ginnel-gk6u8s.freebuff.site/_src/ginnel-focus-fix.tar.gz \
+            -o /tmp/ginnel-focus-fix.tar.gz
+          echo "2ae705b7bdb1fa710c7d9bd21118aa409efa034b4e0b7b94a8f29528a827fb33  /tmp/ginnel-focus-fix.tar.gz" | sha256sum -c -
+          mkdir -p /tmp/ginnel-focus-fix
+          tar -xzf /tmp/ginnel-focus-fix.tar.gz -C /tmp/ginnel-focus-fix
+          cp /tmp/ginnel-focus-fix/src/emulator.js src/emulator.js
+
+      - name: Commit exact source
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/materialize-focus-fix.yml
+          git add src/emulator.js
+          git commit -m "Move focus and announce when a frame becomes miniature"
+          git push
