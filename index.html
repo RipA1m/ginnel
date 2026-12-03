@@ -57,6 +57,7 @@
 
         <nav class="nav" id="nav" data-nav>
           <a href="#how">How it works</a>
+          <a href="#preview">App preview</a>
           <a href="#network">Network</a>
           <a href="#protection">Protection</a>
           <a href="#privacy">Privacy</a>
@@ -206,11 +207,319 @@
         </div>
       </section>
 
+      <!-- app preview -->
+      <section class="section section--paper preview" id="preview">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label">02 — App preview</p>
+            <h2>A pocket-sized preview</h2>
+            <p class="section__lede">
+              An interactive sketch of the client interface, not a video. Connect,
+              choose an Australian exit, and open the accessibility panel: every
+              control is real, and every one works from the keyboard.
+            </p>
+          </div>
+
+          <div class="preview__grid">
+            <div class="phone" role="group" aria-label="Ginnel app interface preview">
+              <div class="phone__frame">
+                <span class="phone__island" aria-hidden="true"></span>
+                <span class="phone__side phone__side--one" aria-hidden="true"></span>
+                <span class="phone__side phone__side--two" aria-hidden="true"></span>
+                <div class="phone__screen">
+                  <div class="phone__status" aria-hidden="true">
+                    <span>9:41</span>
+                    <span class="phone__meters"><i></i><i></i><i></i><b></b></span>
+                  </div>
+
+                  <div class="app" data-app>
+                    <div class="app__head">
+                      <p class="app__brand">Ginnel</p>
+                      <p class="app__chip">preview</p>
+                    </div>
+
+                    <p class="app__status">
+                      <span class="app__dot" data-app-dot aria-hidden="true"></span>
+                      <span data-app-live role="status">Not connected</span>
+                    </p>
+
+                    <div class="app__tabs" role="tablist" aria-label="App preview screens">
+                      <button
+                        class="app__tab"
+                        type="button"
+                        role="tab"
+                        id="app-tab-home"
+                        aria-selected="true"
+                        aria-controls="app-panel-home"
+                        tabindex="0"
+                        data-app-tab="home"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <path d="M3 10.8 12 3l9 7.8" />
+                          <path d="M5.5 9.5V21h13V9.5" />
+                        </svg>
+                        <span>Home</span>
+                      </button>
+                      <button
+                        class="app__tab"
+                        type="button"
+                        role="tab"
+                        id="app-tab-network"
+                        aria-selected="false"
+                        aria-controls="app-panel-network"
+                        tabindex="-1"
+                        data-app-tab="network"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <circle cx="12" cy="12" r="8.5" />
+                          <path d="M3.5 12h17M12 3.5c2.4 2.2 3.6 5 3.6 8.5s-1.2 6.3-3.6 8.5c-2.4-2.2-3.6-5-3.6-8.5S9.6 5.7 12 3.5Z" />
+                        </svg>
+                        <span>Network</span>
+                      </button>
+                      <button
+                        class="app__tab"
+                        type="button"
+                        role="tab"
+                        id="app-tab-shield"
+                        aria-selected="false"
+                        aria-controls="app-panel-shield"
+                        tabindex="-1"
+                        data-app-tab="shield"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <path d="M12 3 5.5 5.8v5.5c0 3.9 2.7 6.8 6.5 8.7 3.8-1.9 6.5-4.8 6.5-8.7V5.8L12 3Z" />
+                        </svg>
+                        <span>Shield</span>
+                      </button>
+                      <button
+                        class="app__tab"
+                        type="button"
+                        role="tab"
+                        id="app-tab-access"
+                        aria-selected="false"
+                        aria-controls="app-panel-access"
+                        tabindex="-1"
+                        data-app-tab="access"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <circle cx="12" cy="4.5" r="1.8" />
+                          <path d="M5 9h14M12 9v5.5M12 14.5 8.5 21M12 14.5 15.5 21" />
+                        </svg>
+                        <span>Access</span>
+                      </button>
+                    </div>
+                    <div class="app__panels">
+                      <section
+                        class="app__panel"
+                        id="app-panel-home"
+                        role="tabpanel"
+                        aria-labelledby="app-tab-home"
+                        data-app-panel="home"
+                      >
+                        <h3 class="app__kicker">Exit</h3>
+                        <p class="app__exit" data-app-exit>Sydney</p>
+                        <p class="app__meta" data-app-meta>Oracle Cloud · Sydney · 9 ms</p>
+
+                        <div class="app__power-wrap">
+                          <span class="app__halo" aria-hidden="true"></span>
+                          <button
+                            class="app__power"
+                            type="button"
+                            data-app-power
+                            aria-pressed="false"
+                            aria-label="Connect to Sydney"
+                          >
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                              <path d="M12 3v8" />
+                              <path d="M6.4 6.6a8 8 0 1 0 11.2 0" />
+                            </svg>
+                          </button>
+                        </div>
+                        <p class="app__power-label" data-app-power-label>Connect</p>
+
+                        <dl class="app__facts">
+                          <div><dt>Route</dt><dd data-app-mode>Automatic</dd></div>
+                          <div><dt>Session</dt><dd data-app-timer>—</dd></div>
+                        </dl>
+
+                        <label class="app__field">
+                          <span>Route mode</span>
+                          <select data-app-mode-select>
+                            <option value="automatic">Automatic</option>
+                            <option value="fastest">Fastest</option>
+                            <option value="stealth">Stealth</option>
+                          </select>
+                        </label>
+
+                        <p class="app__fine">Preview only — no tunnel opens.</p>
+                      </section>
+
+                      <section
+                        class="app__panel"
+                        id="app-panel-network"
+                        role="tabpanel"
+                        aria-labelledby="app-tab-network"
+                        data-app-panel="network"
+                        hidden
+                      >
+                        <h3 class="app__kicker">Choose an exit</h3>
+                        <ul class="app__list">
+                          <li>
+                            <button type="button" data-app-exit-option="auto" aria-pressed="false">
+                              <span class="app__list-name">Automatic<small>Nearest healthy node</small></span>
+                              <span class="app__list-ms">auto</span>
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" data-app-exit-option="syd" aria-pressed="true">
+                              <span class="app__list-name">Sydney<small>Australia · Oracle</small></span>
+                              <span class="app__list-ms">9 ms</span>
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" data-app-exit-option="mel" aria-pressed="false">
+                              <span class="app__list-name">Melbourne<small>Australia · Oracle</small></span>
+                              <span class="app__list-ms">14 ms</span>
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" disabled>
+                              <span class="app__list-name">Singapore<small>Singapore</small></span>
+                              <span class="app__list-ms app__soon">Soon</span>
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" disabled>
+                              <span class="app__list-name">London<small>United Kingdom</small></span>
+                              <span class="app__list-ms app__soon">Soon</span>
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" disabled>
+                              <span class="app__list-name">New York<small>United States</small></span>
+                              <span class="app__list-ms app__soon">Soon</span>
+                            </button>
+                          </li>
+                        </ul>
+                        <p class="app__fine">Only the Australian exits are live.</p>
+                      </section>
+
+                      <section
+                        class="app__panel"
+                        id="app-panel-shield"
+                        role="tabpanel"
+                        aria-labelledby="app-tab-shield"
+                        data-app-panel="shield"
+                        hidden
+                      >
+                        <h3 class="app__kicker">Protection</h3>
+                        <button class="app__toggle" type="button" data-app-spoof aria-pressed="true">
+                          <span><strong>Spoofing</strong><small data-app-ip>203.0.113.68</small></span>
+                          <span class="app__switch" aria-hidden="true"><i></i></span>
+                        </button>
+                        <button class="app__toggle" type="button" data-app-shield aria-pressed="true">
+                          <span><strong>Threat shield</strong><small data-app-shield-label>Filtering DNS</small></span>
+                          <span class="app__switch" aria-hidden="true"><i></i></span>
+                        </button>
+
+                        <ul class="app__checks">
+                          <li><span>Malware &amp; phishing</span><strong data-app-check>Blocked</strong></li>
+                          <li><span>Trackers &amp; ads</span><strong data-app-check>Blocked</strong></li>
+                          <li><span>DNS queries kept</span><strong class="app__never">Never</strong></li>
+                        </ul>
+                        <p class="app__fine">Domain-level filtering, not a file scanner.</p>
+                      </section>
+
+                      <section
+                        class="app__panel"
+                        id="app-panel-access"
+                        role="tabpanel"
+                        aria-labelledby="app-tab-access"
+                        data-app-panel="access"
+                        hidden
+                      >
+                        <h3 class="app__kicker">Accessibility</h3>
+                        <button class="app__toggle" type="button" data-app-large aria-pressed="false">
+                          <span><strong>Bigger text</strong><small>Scales the preview type</small></span>
+                          <span class="app__switch" aria-hidden="true"><i></i></span>
+                        </button>
+                        <button class="app__toggle" type="button" data-app-contrast aria-pressed="false">
+                          <span><strong>High contrast</strong><small>Pure black, stronger borders</small></span>
+                          <span class="app__switch" aria-hidden="true"><i></i></span>
+                        </button>
+                        <button class="app__toggle" type="button" data-app-calm aria-pressed="false">
+                          <span><strong>Reduce motion</strong><small>Stops the pulse and transitions</small></span>
+                          <span class="app__switch" aria-hidden="true"><i></i></span>
+                        </button>
+
+                        <p class="app__keys">
+                          <kbd>Tab</kbd> moves · <kbd>←</kbd> <kbd>→</kbd> change screen
+                        </p>
+                        <p class="app__fine">These switches change this preview, not your device.</p>
+                      </section>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview__side">
+              <ul class="preview__list">
+                <li>
+                  <strong>One switch</strong>
+                  <span>Connect, disconnect and watch the session clock from the screen the preview opens on.</span>
+                </li>
+                <li>
+                  <strong>Australian exits</strong>
+                  <span>Sydney and Melbourne are live on Oracle Cloud. The network list marks every other city as coming soon.</span>
+                </li>
+                <li>
+                  <strong>Spoofing and shield</strong>
+                  <span>See the address a site would get, and the DNS filter holding known bad hosts back.</span>
+                </li>
+                <li>
+                  <strong>Accessible by design</strong>
+                  <span>Keyboard-operable screens, visible focus, bigger text, high contrast, and motion that follows your system setting.</span>
+                </li>
+              </ul>
+
+              <noscript>
+                <p class="preview__note">
+                  The interactive preview needs JavaScript; the page’s text is still
+                  readable without it.
+                </p>
+              </noscript>
+
+              <div class="preview__release" role="group" aria-label="Public app builds">
+                <p class="preview__release-state" data-app-release-state role="status">
+                  Public builds are listed on GitHub.
+                </p>
+                <a
+                  class="preview__release-link"
+                  data-app-release
+                  href="https://github.com/RipA1m/ginnel/releases"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  >Releases on GitHub <span aria-hidden="true">↗</span></a
+                >
+              </div>
+
+              <p class="preview__note">
+                This is an interface concept, not the beta binary. Public release
+                files appear in the download menu when they are published; nothing is
+                bundled here.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- network -->
       <section class="section section--night" id="network">
         <div class="shell">
           <div class="section__head">
-            <p class="label">02 — Network</p>
+            <p class="label">03 — Network</p>
             <h2>Choose where you come out</h2>
             <p class="section__lede">
               The list below drives the switch above. Sydney and Melbourne are live on
@@ -245,7 +554,7 @@
       <section class="section section--paper" id="protection">
         <div class="shell">
           <div class="section__head">
-            <p class="label">03 — Spoofing &amp; antivirus</p>
+            <p class="label">04 — Spoofing &amp; antivirus</p>
             <h2>Come out as someone else. Bring a shield.</h2>
             <p class="section__lede">
               The oldest trick a VPN has is still the best one: the internet answers the
@@ -312,7 +621,7 @@
       <section class="section section--paper" id="privacy">
         <div class="shell">
           <div class="section__head">
-            <p class="label">04 — Privacy</p>
+            <p class="label">05 — Privacy</p>
             <h2>What the narrow path is for</h2>
             <p class="section__lede">
               A ginnel is a way past the front door. The product follows the same idea:
@@ -356,7 +665,7 @@
       <section class="section section--night" id="modes">
         <div class="shell">
           <div class="section__head">
-            <p class="label">05 — Route modes</p>
+            <p class="label">06 — Route modes</p>
             <h2>Same tunnel, three temperaments</h2>
           </div>
 
@@ -388,7 +697,7 @@
       <section class="section section--paper" id="questions">
         <div class="shell">
           <div class="section__head">
-            <p class="label">06 — Questions</p>
+            <p class="label">07 — Questions</p>
             <h2>The things worth asking</h2>
           </div>
 
@@ -414,9 +723,10 @@
               </button>
               <div class="faq__a" hidden>
                 <p>
-                  No. Pressing Connect runs the interface, not a tunnel — there is no
-                  client behind it yet. The page only talks to GitHub when you open the
-                  download menu.
+                  No. Pressing Connect runs the interface, not a tunnel — this page has
+                  no tunnel behind it. The page reads public GitHub Releases when you
+                  open the download menu, and the app preview checks them once as it
+                  scrolls into view. Neither opens a tunnel.
                 </p>
               </div>
             </div>
@@ -428,9 +738,9 @@
               </button>
               <div class="faq__a" hidden>
                 <p>
-                  The order is macOS, iOS, Android, then Windows. The protocol choice
-                  is deliberately boring: something well-tested rather than something
-                  new to trust.
+                  Windows first: the client is a Windows build. macOS, iOS and Android
+                  are not available yet. The protocol choice is deliberately boring:
+                  something well-tested rather than something new to trust.
                 </p>
               </div>
             </div>
@@ -442,8 +752,8 @@
               </button>
               <div class="faq__a" hidden>
                 <p>
-                  Nothing about your browsing. Until there is a real client and an
-                  independent audit, treat that as the intent rather than a proven
+                  Nothing about your browsing. Until the client is public and
+                  independently audited, treat that as the intent rather than a proven
                   claim.
                 </p>
               </div>
@@ -514,5 +824,6 @@
     </footer>
 
     <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/emulator.js"></script>
   </body>
 </html>
