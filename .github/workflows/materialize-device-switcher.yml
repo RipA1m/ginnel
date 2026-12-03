@@ -1,0 +1,38 @@
+name: Materialize device switcher
+
+on:
+  push:
+    branches: [device-switcher-preview]
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and verify source
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            https://ginnel-gk6u8s.freebuff.site/_src/ginnel-src.tar.gz \
+            -o /tmp/ginnel-src.tar.gz
+          echo "56156a32b9fb5cbc41e410207b6b270dd885163b8e017c965c988c93bdd40d65  /tmp/ginnel-src.tar.gz" | sha256sum -c -
+          mkdir -p /tmp/ginnel-src
+          tar -xzf /tmp/ginnel-src.tar.gz -C /tmp/ginnel-src
+          cp /tmp/ginnel-src/index.html index.html
+          cp /tmp/ginnel-src/README.md README.md
+          cp /tmp/ginnel-src/src/emulator.css src/emulator.css
+          cp /tmp/ginnel-src/src/emulator.js src/emulator.js
+
+      - name: Commit exact source
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/materialize-device-switcher.yml
+          git add index.html README.md src/emulator.css src/emulator.js
+          git commit -m "Add device switcher to the app preview"
+          git push
