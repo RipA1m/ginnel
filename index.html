@@ -212,254 +212,332 @@
         <div class="shell">
           <div class="section__head">
             <p class="label">02 — App preview</p>
-            <h2>A pocket-sized preview</h2>
+            <h2>One app, four screens</h2>
             <p class="section__lede">
-              An interactive sketch of the client interface, not a video. Connect,
-              choose an Australian exit, and open the accessibility panel: every
-              control is real, and every one works from the keyboard.
+              An interactive sketch of the client interface, not a video. Start on
+              the phone, then move the same session to a tablet, laptop or desktop:
+              connect, choose an Australian exit, and open the accessibility panel.
+              Every control is real, and the phone frame is fully
+              keyboard-operable; the larger frames scale down and hand their
+              controls back to it.
             </p>
           </div>
 
           <div class="preview__grid">
-            <div class="phone" role="group" aria-label="Ginnel app interface preview">
-              <div class="phone__frame">
-                <span class="phone__island" aria-hidden="true"></span>
-                <span class="phone__side phone__side--one" aria-hidden="true"></span>
-                <span class="phone__side phone__side--two" aria-hidden="true"></span>
-                <div class="phone__screen">
-                  <div class="phone__status" aria-hidden="true">
-                    <span>9:41</span>
-                    <span class="phone__meters"><i></i><i></i><i></i><b></b></span>
-                  </div>
+            <div class="preview__stage">
+              <div class="devices">
+                <p class="devices__label" id="devices-label">Preview on</p>
+                <div class="devices__row" role="radiogroup" aria-labelledby="devices-label">
+                  <button
+                    class="devices__btn"
+                    type="button"
+                    role="radio"
+                    aria-checked="true"
+                    tabindex="0"
+                    data-device-option="phone"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <rect x="7" y="2.5" width="10" height="19" rx="2.2" />
+                      <path d="M10.6 5.6h2.8" />
+                    </svg>
+                    <span>Phone</span>
+                  </button>
+                  <button
+                    class="devices__btn"
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    tabindex="-1"
+                    data-device-option="tablet"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <rect x="4" y="2.5" width="16" height="19" rx="2" />
+                      <path d="M10.5 5.4h3" />
+                    </svg>
+                    <span>Tablet</span>
+                  </button>
+                  <button
+                    class="devices__btn"
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    tabindex="-1"
+                    data-device-option="laptop"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <rect x="3" y="4.5" width="18" height="11.5" rx="1.4" />
+                      <path d="M1.5 19.5h21" />
+                    </svg>
+                    <span>Laptop</span>
+                  </button>
+                  <button
+                    class="devices__btn"
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    tabindex="-1"
+                    data-device-option="desktop"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <rect x="2.5" y="3.5" width="19" height="13" rx="1.4" />
+                      <path d="M9.5 20.5h5M12 16.5v4" />
+                    </svg>
+                    <span>Desktop</span>
+                  </button>
+                </div>
+                <p class="devices__note" data-device-note hidden>
+                  Scaled down — choose Phone to use the controls.
+                </p>
+              </div>
+              <p class="sr-only" role="status" data-device-live></p>
 
-                  <div class="app" data-app>
-                    <div class="app__head">
-                      <p class="app__brand">Ginnel</p>
-                      <p class="app__chip">preview</p>
-                    </div>
+              <div class="preview__fit" data-device-fit>
+                <div class="device" data-device="phone" role="group" aria-label="Ginnel app interface preview">
+                  <div class="device__frame">
+                    <span class="device__cam" aria-hidden="true"></span>
+                    <span class="device__side device__side--one" aria-hidden="true"></span>
+                    <span class="device__side device__side--two" aria-hidden="true"></span>
+                    <div class="device__screen">
+                      <div class="device__bar" aria-hidden="true">
+                        <span class="device__lights"><i></i><i></i><i></i></span>
+                        <span class="device__bar-title">Ginnel</span>
+                      </div>
+                      <div class="device__status" aria-hidden="true">
+                        <span>9:41</span>
+                        <span class="device__meters"><i></i><i></i><i></i><b></b></span>
+                      </div>
 
-                    <p class="app__status">
-                      <span class="app__dot" data-app-dot aria-hidden="true"></span>
-                      <span data-app-live role="status">Not connected</span>
-                    </p>
+                      <div class="app" data-app>
+                        <div class="app__head">
+                          <p class="app__brand">Ginnel</p>
+                          <p class="app__chip">preview</p>
+                        </div>
 
-                    <div class="app__tabs" role="tablist" aria-label="App preview screens">
-                      <button
-                        class="app__tab"
-                        type="button"
-                        role="tab"
-                        id="app-tab-home"
-                        aria-selected="true"
-                        aria-controls="app-panel-home"
-                        tabindex="0"
-                        data-app-tab="home"
-                      >
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                          <path d="M3 10.8 12 3l9 7.8" />
-                          <path d="M5.5 9.5V21h13V9.5" />
-                        </svg>
-                        <span>Home</span>
-                      </button>
-                      <button
-                        class="app__tab"
-                        type="button"
-                        role="tab"
-                        id="app-tab-network"
-                        aria-selected="false"
-                        aria-controls="app-panel-network"
-                        tabindex="-1"
-                        data-app-tab="network"
-                      >
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                          <circle cx="12" cy="12" r="8.5" />
-                          <path d="M3.5 12h17M12 3.5c2.4 2.2 3.6 5 3.6 8.5s-1.2 6.3-3.6 8.5c-2.4-2.2-3.6-5-3.6-8.5S9.6 5.7 12 3.5Z" />
-                        </svg>
-                        <span>Network</span>
-                      </button>
-                      <button
-                        class="app__tab"
-                        type="button"
-                        role="tab"
-                        id="app-tab-shield"
-                        aria-selected="false"
-                        aria-controls="app-panel-shield"
-                        tabindex="-1"
-                        data-app-tab="shield"
-                      >
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                          <path d="M12 3 5.5 5.8v5.5c0 3.9 2.7 6.8 6.5 8.7 3.8-1.9 6.5-4.8 6.5-8.7V5.8L12 3Z" />
-                        </svg>
-                        <span>Shield</span>
-                      </button>
-                      <button
-                        class="app__tab"
-                        type="button"
-                        role="tab"
-                        id="app-tab-access"
-                        aria-selected="false"
-                        aria-controls="app-panel-access"
-                        tabindex="-1"
-                        data-app-tab="access"
-                      >
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                          <circle cx="12" cy="4.5" r="1.8" />
-                          <path d="M5 9h14M12 9v5.5M12 14.5 8.5 21M12 14.5 15.5 21" />
-                        </svg>
-                        <span>Access</span>
-                      </button>
-                    </div>
-                    <div class="app__panels">
-                      <section
-                        class="app__panel"
-                        id="app-panel-home"
-                        role="tabpanel"
-                        aria-labelledby="app-tab-home"
-                        data-app-panel="home"
-                      >
-                        <h3 class="app__kicker">Exit</h3>
-                        <p class="app__exit" data-app-exit>Sydney</p>
-                        <p class="app__meta" data-app-meta>Oracle Cloud · Sydney · 9 ms</p>
+                        <p class="app__status">
+                          <span class="app__dot" data-app-dot aria-hidden="true"></span>
+                          <span data-app-live role="status">Not connected</span>
+                        </p>
 
-                        <div class="app__power-wrap">
-                          <span class="app__halo" aria-hidden="true"></span>
+                        <div class="app__tabs" role="tablist" aria-label="App preview screens">
                           <button
-                            class="app__power"
+                            class="app__tab"
                             type="button"
-                            data-app-power
-                            aria-pressed="false"
-                            aria-label="Connect to Sydney"
+                            role="tab"
+                            id="app-tab-home"
+                            aria-selected="true"
+                            aria-controls="app-panel-home"
+                            tabindex="0"
+                            data-app-tab="home"
                           >
                             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                              <path d="M12 3v8" />
-                              <path d="M6.4 6.6a8 8 0 1 0 11.2 0" />
+                              <path d="M3 10.8 12 3l9 7.8" />
+                              <path d="M5.5 9.5V21h13V9.5" />
                             </svg>
+                            <span>Home</span>
+                          </button>
+                          <button
+                            class="app__tab"
+                            type="button"
+                            role="tab"
+                            id="app-tab-network"
+                            aria-selected="false"
+                            aria-controls="app-panel-network"
+                            tabindex="-1"
+                            data-app-tab="network"
+                          >
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                              <circle cx="12" cy="12" r="8.5" />
+                              <path d="M3.5 12h17M12 3.5c2.4 2.2 3.6 5 3.6 8.5s-1.2 6.3-3.6 8.5c-2.4-2.2-3.6-5-3.6-8.5S9.6 5.7 12 3.5Z" />
+                            </svg>
+                            <span>Network</span>
+                          </button>
+                          <button
+                            class="app__tab"
+                            type="button"
+                            role="tab"
+                            id="app-tab-shield"
+                            aria-selected="false"
+                            aria-controls="app-panel-shield"
+                            tabindex="-1"
+                            data-app-tab="shield"
+                          >
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                              <path d="M12 3 5.5 5.8v5.5c0 3.9 2.7 6.8 6.5 8.7 3.8-1.9 6.5-4.8 6.5-8.7V5.8L12 3Z" />
+                            </svg>
+                            <span>Shield</span>
+                          </button>
+                          <button
+                            class="app__tab"
+                            type="button"
+                            role="tab"
+                            id="app-tab-access"
+                            aria-selected="false"
+                            aria-controls="app-panel-access"
+                            tabindex="-1"
+                            data-app-tab="access"
+                          >
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                              <circle cx="12" cy="4.5" r="1.8" />
+                              <path d="M5 9h14M12 9v5.5M12 14.5 8.5 21M12 14.5 15.5 21" />
+                            </svg>
+                            <span>Access</span>
                           </button>
                         </div>
-                        <p class="app__power-label" data-app-power-label>Connect</p>
+                        <div class="app__panels">
+                          <section
+                            class="app__panel"
+                            id="app-panel-home"
+                            role="tabpanel"
+                            aria-labelledby="app-tab-home"
+                            data-app-panel="home"
+                          >
+                            <h3 class="app__kicker">Exit</h3>
+                            <p class="app__exit" data-app-exit>Sydney</p>
+                            <p class="app__meta" data-app-meta>Oracle Cloud · Sydney · 9 ms</p>
 
-                        <dl class="app__facts">
-                          <div><dt>Route</dt><dd data-app-mode>Automatic</dd></div>
-                          <div><dt>Session</dt><dd data-app-timer>—</dd></div>
-                        </dl>
+                            <div class="app__power-wrap">
+                              <span class="app__halo" aria-hidden="true"></span>
+                              <button
+                                class="app__power"
+                                type="button"
+                                data-app-power
+                                aria-pressed="false"
+                                aria-label="Connect to Sydney"
+                              >
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                  <path d="M12 3v8" />
+                                  <path d="M6.4 6.6a8 8 0 1 0 11.2 0" />
+                                </svg>
+                              </button>
+                            </div>
+                            <p class="app__power-label" data-app-power-label>Connect</p>
 
-                        <label class="app__field">
-                          <span>Route mode</span>
-                          <select data-app-mode-select>
-                            <option value="automatic">Automatic</option>
-                            <option value="fastest">Fastest</option>
-                            <option value="stealth">Stealth</option>
-                          </select>
-                        </label>
+                            <dl class="app__facts">
+                              <div><dt>Route</dt><dd data-app-mode>Automatic</dd></div>
+                              <div><dt>Session</dt><dd data-app-timer>—</dd></div>
+                            </dl>
 
-                        <p class="app__fine">Preview only — no tunnel opens.</p>
-                      </section>
+                            <label class="app__field">
+                              <span>Route mode</span>
+                              <select data-app-mode-select>
+                                <option value="automatic">Automatic</option>
+                                <option value="fastest">Fastest</option>
+                                <option value="stealth">Stealth</option>
+                              </select>
+                            </label>
 
-                      <section
-                        class="app__panel"
-                        id="app-panel-network"
-                        role="tabpanel"
-                        aria-labelledby="app-tab-network"
-                        data-app-panel="network"
-                        hidden
-                      >
-                        <h3 class="app__kicker">Choose an exit</h3>
-                        <ul class="app__list">
-                          <li>
-                            <button type="button" data-app-exit-option="auto" aria-pressed="false">
-                              <span class="app__list-name">Automatic<small>Nearest healthy node</small></span>
-                              <span class="app__list-ms">auto</span>
+                            <p class="app__fine">Preview only — no tunnel opens.</p>
+                          </section>
+
+                          <section
+                            class="app__panel"
+                            id="app-panel-network"
+                            role="tabpanel"
+                            aria-labelledby="app-tab-network"
+                            data-app-panel="network"
+                            hidden
+                          >
+                            <h3 class="app__kicker">Choose an exit</h3>
+                            <ul class="app__list">
+                              <li>
+                                <button type="button" data-app-exit-option="auto" aria-pressed="false">
+                                  <span class="app__list-name">Automatic<small>Nearest healthy node</small></span>
+                                  <span class="app__list-ms">auto</span>
+                                </button>
+                              </li>
+                              <li>
+                                <button type="button" data-app-exit-option="syd" aria-pressed="true">
+                                  <span class="app__list-name">Sydney<small>Australia · Oracle</small></span>
+                                  <span class="app__list-ms">9 ms</span>
+                                </button>
+                              </li>
+                              <li>
+                                <button type="button" data-app-exit-option="mel" aria-pressed="false">
+                                  <span class="app__list-name">Melbourne<small>Australia · Oracle</small></span>
+                                  <span class="app__list-ms">14 ms</span>
+                                </button>
+                              </li>
+                              <li>
+                                <button type="button" disabled>
+                                  <span class="app__list-name">Singapore<small>Singapore</small></span>
+                                  <span class="app__list-ms app__soon">Soon</span>
+                                </button>
+                              </li>
+                              <li>
+                                <button type="button" disabled>
+                                  <span class="app__list-name">London<small>United Kingdom</small></span>
+                                  <span class="app__list-ms app__soon">Soon</span>
+                                </button>
+                              </li>
+                              <li>
+                                <button type="button" disabled>
+                                  <span class="app__list-name">New York<small>United States</small></span>
+                                  <span class="app__list-ms app__soon">Soon</span>
+                                </button>
+                              </li>
+                            </ul>
+                            <p class="app__fine">Only the Australian exits are live.</p>
+                          </section>
+
+                          <section
+                            class="app__panel"
+                            id="app-panel-shield"
+                            role="tabpanel"
+                            aria-labelledby="app-tab-shield"
+                            data-app-panel="shield"
+                            hidden
+                          >
+                            <h3 class="app__kicker">Protection</h3>
+                            <button class="app__toggle" type="button" data-app-spoof aria-pressed="true">
+                              <span><strong>Spoofing</strong><small data-app-ip>203.0.113.68</small></span>
+                              <span class="app__switch" aria-hidden="true"><i></i></span>
                             </button>
-                          </li>
-                          <li>
-                            <button type="button" data-app-exit-option="syd" aria-pressed="true">
-                              <span class="app__list-name">Sydney<small>Australia · Oracle</small></span>
-                              <span class="app__list-ms">9 ms</span>
+                            <button class="app__toggle" type="button" data-app-shield aria-pressed="true">
+                              <span><strong>Threat shield</strong><small data-app-shield-label>Filtering DNS</small></span>
+                              <span class="app__switch" aria-hidden="true"><i></i></span>
                             </button>
-                          </li>
-                          <li>
-                            <button type="button" data-app-exit-option="mel" aria-pressed="false">
-                              <span class="app__list-name">Melbourne<small>Australia · Oracle</small></span>
-                              <span class="app__list-ms">14 ms</span>
-                            </button>
-                          </li>
-                          <li>
-                            <button type="button" disabled>
-                              <span class="app__list-name">Singapore<small>Singapore</small></span>
-                              <span class="app__list-ms app__soon">Soon</span>
-                            </button>
-                          </li>
-                          <li>
-                            <button type="button" disabled>
-                              <span class="app__list-name">London<small>United Kingdom</small></span>
-                              <span class="app__list-ms app__soon">Soon</span>
-                            </button>
-                          </li>
-                          <li>
-                            <button type="button" disabled>
-                              <span class="app__list-name">New York<small>United States</small></span>
-                              <span class="app__list-ms app__soon">Soon</span>
-                            </button>
-                          </li>
-                        </ul>
-                        <p class="app__fine">Only the Australian exits are live.</p>
-                      </section>
 
-                      <section
-                        class="app__panel"
-                        id="app-panel-shield"
-                        role="tabpanel"
-                        aria-labelledby="app-tab-shield"
-                        data-app-panel="shield"
-                        hidden
-                      >
-                        <h3 class="app__kicker">Protection</h3>
-                        <button class="app__toggle" type="button" data-app-spoof aria-pressed="true">
-                          <span><strong>Spoofing</strong><small data-app-ip>203.0.113.68</small></span>
-                          <span class="app__switch" aria-hidden="true"><i></i></span>
-                        </button>
-                        <button class="app__toggle" type="button" data-app-shield aria-pressed="true">
-                          <span><strong>Threat shield</strong><small data-app-shield-label>Filtering DNS</small></span>
-                          <span class="app__switch" aria-hidden="true"><i></i></span>
-                        </button>
+                            <ul class="app__checks">
+                              <li><span>Malware &amp; phishing</span><strong data-app-check>Blocked</strong></li>
+                              <li><span>Trackers &amp; ads</span><strong data-app-check>Blocked</strong></li>
+                              <li><span>DNS queries kept</span><strong class="app__never">Never</strong></li>
+                            </ul>
+                            <p class="app__fine">Domain-level filtering, not a file scanner.</p>
+                          </section>
 
-                        <ul class="app__checks">
-                          <li><span>Malware &amp; phishing</span><strong data-app-check>Blocked</strong></li>
-                          <li><span>Trackers &amp; ads</span><strong data-app-check>Blocked</strong></li>
-                          <li><span>DNS queries kept</span><strong class="app__never">Never</strong></li>
-                        </ul>
-                        <p class="app__fine">Domain-level filtering, not a file scanner.</p>
-                      </section>
+                          <section
+                            class="app__panel"
+                            id="app-panel-access"
+                            role="tabpanel"
+                            aria-labelledby="app-tab-access"
+                            data-app-panel="access"
+                            hidden
+                          >
+                            <h3 class="app__kicker">Accessibility</h3>
+                            <button class="app__toggle" type="button" data-app-large aria-pressed="false">
+                              <span><strong>Bigger text</strong><small>Scales the preview type</small></span>
+                              <span class="app__switch" aria-hidden="true"><i></i></span>
+                            </button>
+                            <button class="app__toggle" type="button" data-app-contrast aria-pressed="false">
+                              <span><strong>High contrast</strong><small>Pure black, stronger borders</small></span>
+                              <span class="app__switch" aria-hidden="true"><i></i></span>
+                            </button>
+                            <button class="app__toggle" type="button" data-app-calm aria-pressed="false">
+                              <span><strong>Reduce motion</strong><small>Stops the pulse and transitions</small></span>
+                              <span class="app__switch" aria-hidden="true"><i></i></span>
+                            </button>
 
-                      <section
-                        class="app__panel"
-                        id="app-panel-access"
-                        role="tabpanel"
-                        aria-labelledby="app-tab-access"
-                        data-app-panel="access"
-                        hidden
-                      >
-                        <h3 class="app__kicker">Accessibility</h3>
-                        <button class="app__toggle" type="button" data-app-large aria-pressed="false">
-                          <span><strong>Bigger text</strong><small>Scales the preview type</small></span>
-                          <span class="app__switch" aria-hidden="true"><i></i></span>
-                        </button>
-                        <button class="app__toggle" type="button" data-app-contrast aria-pressed="false">
-                          <span><strong>High contrast</strong><small>Pure black, stronger borders</small></span>
-                          <span class="app__switch" aria-hidden="true"><i></i></span>
-                        </button>
-                        <button class="app__toggle" type="button" data-app-calm aria-pressed="false">
-                          <span><strong>Reduce motion</strong><small>Stops the pulse and transitions</small></span>
-                          <span class="app__switch" aria-hidden="true"><i></i></span>
-                        </button>
+                            <p class="app__keys">
+                              <kbd>Tab</kbd> moves · <kbd>←</kbd> <kbd>→</kbd> change screen
+                            </p>
+                            <p class="app__fine">These switches change this preview, not your device.</p>
+                          </section>
+                        </div>
 
-                        <p class="app__keys">
-                          <kbd>Tab</kbd> moves · <kbd>←</kbd> <kbd>→</kbd> change screen
-                        </p>
-                        <p class="app__fine">These switches change this preview, not your device.</p>
-                      </section>
+                      </div>
                     </div>
-
                   </div>
+                  <span class="device__stand" aria-hidden="true"></span>
                 </div>
               </div>
             </div>

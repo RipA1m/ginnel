@@ -4,7 +4,7 @@ import { fetchReleases } from './releases.js'
 /* ------------------------------------------------------------------ *
  * Mini app emulator
  *
- * A phone-sized interface preview inside the page. It keeps its own
+ * A multi-device interface preview inside the page. It keeps its own
  * state, opens no tunnel, and is fully operable with a keyboard.
  * ------------------------------------------------------------------ */
 
@@ -55,6 +55,8 @@ if (app) {
   let large = false
   let contrast = false
   let calm = reducedMotion.matches
+  let deviceTimer = 0
+  let deviceMini = false
 
   const live = app.querySelector('[data-app-live]')
   const dot = app.querySelector('[data-app-dot]')
@@ -76,6 +78,13 @@ if (app) {
   const calmToggle = app.querySelector('[data-app-calm]')
   const tabs = [...app.querySelectorAll('[data-app-tab]')]
   const panels = [...app.querySelectorAll('[data-app-panel]')]
+  const device = document.querySelector('.device[data-device]')
+  const deviceFit = document.querySelector('[data-device-fit]')
+  const deviceButtons = [...document.querySelectorAll('[data-device-option]')]
+  const deviceKeys = deviceButtons.map((button) => button.dataset.deviceOption)
+  const deviceLive = document.querySelector('[data-device-live]')
+  const deviceNote = document.querySelector('[data-device-note]')
+  let lastFitWidth = 0
 
   const clock = (ms) => {
     const total = Math.max(0, Math.floor(ms / 1000))
@@ -141,6 +150,8 @@ if (app) {
     if (largeToggle) largeToggle.setAttribute('aria-pressed', String(large))
     if (contrastToggle) contrastToggle.setAttribute('aria-pressed', String(contrast))
     if (calmToggle) calmToggle.setAttribute('aria-pressed', String(calm))
+    // The calm switch belongs to the app, but the frame fade sits outside it.
+    if (device) device.classList.toggle('is-calm', calm)
   }
 
   function startTicker() {
@@ -260,6 +271,100 @@ if (app) {
   })
 
   paint()
+
+  /* ------------------------------------------------------------------ *
+   * Device switcher: one app, four frames. The app state is untouched, so a
+   * session started on the phone is still there on the desktop.
+   * ------------------------------------------------------------------ */
+
+  /* The phone reflows to the column. The larger frames are laid out at their
+     design width and scaled down, so no panel gets squeezed into a short
+     landscape window on a phone-sized screen. */
+  function fitDevice() {
+    if (!device || !deviceFit) return
+    const phone = device.dataset.device === 'phone'
+    device.classList.toggle('is-fitted', !phone)
+
+    const available = deviceFit.clientWidth || device.offsetWidth
+    const width = device.offsetWidth || 1
+    const scale = phone ? 1 : Math.min(1, available / width)
+
+    if (phone) device.style.removeProperty('--fit-scale')
+    else device.style.setProperty('--fit-scale', scale.toFixed(4))
+
+    deviceFit.style.height = `${Math.ceil(device.offsetHeight * scale)}px`
+
+    // A miniature computer is a picture, not a usable control surface. Keep its
+    // app out of the tab order and say where the real controls are.
+    deviceMini = !phone && scale < 0.75
+    app.inert = deviceMini
+    if (deviceNote) deviceNote.hidden = !deviceMini
+  }
+
+  function showDevice(key, moveFocus = false, announce = true, animate = true) {
+    if (!device || !deviceKeys.includes(key)) return
+    device.dataset.device = key
+    device.setAttribute('aria-label', `Ginnel app interface preview on a ${key}`)
+    fitDevice()
+
+    for (const button of deviceButtons) {
+      const selected = button.dataset.deviceOption === key
+      button.setAttribute('aria-checked', String(selected))
+      button.tabIndex = selected ? 0 : -1
+      if (selected && moveFocus) button.focus()
+    }
+
+    if (animate) {
+      device.classList.remove('is-switching')
+      // Reading layout restarts the frame animation on every press.
+      void device.offsetWidth
+      device.classList.add('is-switching')
+      window.clearTimeout(deviceTimer)
+      deviceTimer = window.setTimeout(() => device.classList.remove('is-switching'), 360)
+    }
+
+    if (announce && deviceLive) {
+      deviceLive.textContent = deviceMini
+        ? `Shown on the ${key} preview, scaled down. Choose Phone to use the controls.`
+        : `Shown on the ${key} preview.`
+    }
+  }
+
+  for (const [index, button] of deviceButtons.entries()) {
+    button.addEventListener('click', () => showDevice(button.dataset.deviceOption))
+    button.addEventListener('keydown', (event) => {
+      let next = null
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        next = (index + 1) % deviceButtons.length
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        next = (index - 1 + deviceButtons.length) % deviceButtons.length
+      } else if (event.key === 'Home') {
+        next = 0
+      } else if (event.key === 'End') {
+        next = deviceButtons.length - 1
+      }
+      if (next === null) return
+      event.preventDefault()
+      showDevice(deviceButtons[next].dataset.deviceOption, true)
+    })
+  }
+
+  showDevice('phone', false, false, false)
+
+  // Window resize alone can miss a column that changes without the window
+  // (a sidebar opening, a breakpoint reflow). Watch the width, not the height:
+  // fitDevice writes the height and would otherwise observe itself.
+  if ('ResizeObserver' in window && deviceFit) {
+    const fitObserver = new ResizeObserver((entries) => {
+      const width = entries[0]?.contentRect.width ?? 0
+      if (Math.abs(width - lastFitWidth) < 0.5) return
+      lastFitWidth = width
+      fitDevice()
+    })
+    fitObserver.observe(deviceFit)
+  }
+
+  window.addEventListener('resize', fitDevice)
 
   /* ------------------------------------------------------------------ *
    * Release status: read GitHub when the section approaches the viewport.
