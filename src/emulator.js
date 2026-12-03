@@ -303,6 +303,9 @@ if (app) {
 
   function showDevice(key, moveFocus = false, announce = true, animate = true) {
     if (!device || !deviceKeys.includes(key)) return
+    // Pressing the checked device again should not replay the entrance or
+    // repeat the announcement. animate is false for the first, silent setup.
+    if (device.dataset.device === key && animate) return
     device.dataset.device = key
     device.setAttribute('aria-label', `Ginnel app interface preview on a ${key}`)
     fitDevice()
